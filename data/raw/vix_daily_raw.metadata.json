@@ -1,0 +1,38 @@
+{
+  "downloaded_at_utc": "2026-12-15T22:29:23.020979+00:00",
+  "ticker": "^VIX",
+  "start_date_inclusive": "2016-01-01",
+  "end_date_inclusive_requested": "2026-12-15",
+  "end_date_exclusive_yfinance": "2026-12-16",
+  "yfinance_params": {
+    "tickers": "^VIX",
+    "start": "2016-01-01",
+    "end": "2026-12-16",
+    "interval": "1d",
+    "auto_adjust": false,
+    "actions": true,
+    "multi_level_index": false,
+    "progress": false
+  },
+  "package_versions": {
+    "yfinance": "1.8.0",
+    "pandas": "3.1.2"
+  },
+  "csv_path": "/Users/yangxu/Documents/projects/final-project-ml/data/raw/vix_daily_raw.csv",
+  "csv_sha256": "cea97340ec640c4f092e69233a2820c1ce736fd67edd4b84f20aee93f165b783",
+  "row_count": 2757,
+  "first_date": "2016-01-04",
+  "last_date": "2026-12-15",
+  "columns": [
+    "Date",
+    "Adj Close",
+    "Close",
+    "Dividends",
+    "High",
+    "Low",
+    "Open",
+    "Stock Splits",
+    "Volume"
+  ],
+  "checks_passed": true
+}

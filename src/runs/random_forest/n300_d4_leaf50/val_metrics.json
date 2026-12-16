@@ -1,0 +1,84 @@
+{
+  "run_id": "n300_d4_leaf50",
+  "evaluated_at_utc": "2026-12-16T23:40:57.173463+00:00",
+  "model_name": "random_forest",
+  "setup_name": "n300_d4_leaf50",
+  "hyperparams": {
+    "model_name": "random_forest",
+    "n_estimators": 300,
+    "max_depth": 4,
+    "min_samples_leaf": 50,
+    "max_features": "sqrt",
+    "class_weight": null,
+    "seed": 42,
+    "n_jobs": 1
+  },
+  "val_split_summary": {
+    "split": "val",
+    "num_samples": 501,
+    "num_features": 22,
+    "first_date": "2023-01-03",
+    "last_date": "2024-12-30",
+    "class_1_up": 282,
+    "class_0_down_or_flat": 219,
+    "up_rate": 0.562874251497006,
+    "warmup_mode": "drop",
+    "num_warmup_dropped": 0,
+    "num_boundary_dropped": 1
+  },
+  "val_metrics": {
+    "overall": {
+      "num_samples": 501,
+      "accuracy": 0.5668662674650699,
+      "balanced_accuracy": 0.505586320800544,
+      "brier_score": 0.2474717977665911,
+      "log_loss": 0.6880977492848959,
+      "roc_auc": 0.4776061400952103,
+      "true_up_rate": 0.562874251497006,
+      "pred_up_rate": 0.9880239520958084,
+      "mean_pred_prob": 0.5399500515159604,
+      "confusion_matrix": {
+        "tn": 4,
+        "fp": 215,
+        "fn": 2,
+        "tp": 280
+      }
+    },
+    "by_year": {
+      "2023": {
+        "num_samples": 250,
+        "accuracy": 0.596,
+        "balanced_accuracy": 0.5049019607843137,
+        "brier_score": 0.24501334482948608,
+        "log_loss": 0.6831636543612161,
+        "roc_auc": 0.4799947005829359,
+        "true_up_rate": 0.592,
+        "pred_up_rate": 0.996,
+        "mean_pred_prob": 0.5417240720695469,
+        "confusion_matrix": {
+          "tn": 1,
+          "fp": 101,
+          "fn": 0,
+          "tp": 148
+        }
+      },
+      "2024": {
+        "num_samples": 251,
+        "accuracy": 0.5378486055776892,
+        "balanced_accuracy": 0.5053578262533486,
+        "brier_score": 0.24992045607048063,
+        "log_loss": 0.6930121864598756,
+        "roc_auc": 0.4701492537313433,
+        "true_up_rate": 0.5338645418326693,
+        "pred_up_rate": 0.9800796812749004,
+        "mean_pred_prob": 0.5381830987733445,
+        "confusion_matrix": {
+          "tn": 3,
+          "fp": 114,
+          "fn": 2,
+          "tp": 132
+        }
+      }
+    }
+  }
+}

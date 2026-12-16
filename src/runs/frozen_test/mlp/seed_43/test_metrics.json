@@ -1,0 +1,92 @@
+{
+  "evaluated_at_utc": "2026-12-16T23:41:05.763320+00:00",
+  "model_name": "mlp",
+  "setup_name": "h48x32x16_drop0p2_lr0p0003",
+  "seed": 43,
+  "source": "retrained_on_train_split",
+  "hyperparams": {
+    "model_name": "mlp",
+    "input_dim": 22,
+    "hidden_dims": [
+      48,
+      32,
+      16
+    ],
+    "dropout": 0.2,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "epochs": 60,
+    "patience": 10,
+    "seed": 43,
+    "best_epoch": 9
+  },
+  "test_split_summary": {
+    "split": "test",
+    "num_samples": 489,
+    "num_features": 22,
+    "first_date": "2025-01-02",
+    "last_date": "2026-12-14",
+    "class_1_up": 254,
+    "class_0_down_or_flat": 235,
+    "up_rate": 0.5194274028629857,
+    "warmup_mode": "drop",
+    "num_warmup_dropped": 0,
+    "num_boundary_dropped": 1
+  },
+  "test_metrics": {
+    "overall": {
+      "num_samples": 489,
+      "accuracy": 0.5030674846625767,
+      "balanced_accuracy": 0.49762104205059476,
+      "brier_score": 0.24995262884302508,
+      "log_loss": 0.6930525159869758,
+      "roc_auc": 0.49981571452504603,
+      "true_up_rate": 0.5194274028629857,
+      "pred_up_rate": 0.6400817995910021,
+      "mean_pred_prob": 0.5069306634198912,
+      "confusion_matrix": {
+        "tn": 84,
+        "fp": 151,
+        "fn": 92,
+        "tp": 162
+      }
+    },
+    "by_year": {
+      "2025": {
+        "num_samples": 250,
+        "accuracy": 0.484,
+        "balanced_accuracy": 0.47183911732631983,
+        "brier_score": 0.2503600603158734,
+        "log_loss": 0.6938682090275263,
+        "roc_auc": 0.4753993200333569,
+        "true_up_rate": 0.524,
+        "pred_up_rate": 0.752,
+        "mean_pred_prob": 0.5099291956424713,
+        "confusion_matrix": {
+          "tn": 26,
+          "fp": 93,
+          "fn": 36,
+          "tp": 95
+        }
+      },
+      "2026": {
+        "num_samples": 239,
+        "accuracy": 0.5230125523012552,
+        "balanced_accuracy": 0.5223577235772358,
+        "brier_score": 0.2495264452940206,
+        "log_loss": 0.6921992805889103,
+        "roc_auc": 0.5196944210821418,
+        "true_up_rate": 0.5146443514644351,
+        "pred_up_rate": 0.5230125523012552,
+        "mean_pred_prob": 0.5037941234381129,
+        "confusion_matrix": {
+          "tn": 58,
+          "fp": 58,
+          "fn": 56,
+          "tp": 67
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "downloaded_at_utc": "2026-12-15T22:29:22.820421+00:00",
+  "ticker": "SPY",
+  "start_date_inclusive": "2016-01-01",
+  "end_date_inclusive_requested": "2026-12-15",
+  "end_date_exclusive_yfinance": "2026-12-16",
+  "yfinance_params": {
+    "tickers": "SPY",
+    "start": "2016-01-01",
+    "end": "2026-12-16",
+    "interval": "1d",
+    "auto_adjust": false,
+    "actions": true,
+    "multi_level_index": false,
+    "progress": false
+  },
+  "package_versions": {
+    "yfinance": "1.8.0",
+    "pandas": "3.1.2"
+  },
+  "csv_path": "/Users/yangxu/Documents/projects/final-project-ml/data/raw/spy_daily_raw.csv",
+  "csv_sha256": "b3f4741f8f2d6a04adeec08216db4b7a803836442be7ac74caf91daa6e12db66",
+  "row_count": 2754,
+  "first_date": "2016-01-04",
+  "last_date": "2026-12-15",
+  "columns": [
+    "Date",
+    "Adj Close",
+    "Capital Gains",
+    "Close",
+    "Dividends",
+    "High",
+    "Low",
+    "Open",
+    "Stock Splits",
+    "Volume"
+  ],
+  "checks_passed": true
+}

@@ -1,0 +1,11 @@
+# Core dependencies for CS 6140 Machine Learning Final Project
+torch
+numpy
+pandas
+scikit-learn
+xgboost
+joblib
+yfinance
+matplotlib
+pyyaml
+pytest

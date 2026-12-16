@@ -1,0 +1,89 @@
+{
+  "run_id": "h32_drop0p2_lr0p001",
+  "evaluated_at_utc": "2026-12-16T23:40:52.459368+00:00",
+  "model_name": "mlp",
+  "setup_name": "h32_drop0p2_lr0p001",
+  "hyperparams": {
+    "model_name": "mlp",
+    "input_dim": 22,
+    "hidden_dims": [
+      32
+    ],
+    "dropout": 0.2,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "epochs": 60,
+    "patience": 10,
+    "seed": 42,
+    "best_epoch": 1
+  },
+  "val_split_summary": {
+    "split": "val",
+    "num_samples": 501,
+    "num_features": 22,
+    "first_date": "2023-01-03",
+    "last_date": "2024-12-30",
+    "class_1_up": 282,
+    "class_0_down_or_flat": 219,
+    "up_rate": 0.562874251497006,
+    "warmup_mode": "drop",
+    "num_warmup_dropped": 0,
+    "num_boundary_dropped": 1
+  },
+  "val_metrics": {
+    "overall": {
+      "num_samples": 501,
+      "accuracy": 0.4810379241516966,
+      "balanced_accuracy": 0.4584183425629068,
+      "brier_score": 0.25114086958258597,
+      "log_loss": 0.6954418297721268,
+      "roc_auc": 0.4595679911914246,
+      "true_up_rate": 0.562874251497006,
+      "pred_up_rate": 0.6746506986027944,
+      "mean_pred_prob": 0.5088449094347849,
+      "confusion_matrix": {
+        "tn": 61,
+        "fp": 158,
+        "fn": 102,
+        "tp": 180
+      }
+    },
+    "by_year": {
+      "2023": {
+        "num_samples": 250,
+        "accuracy": 0.488,
+        "balanced_accuracy": 0.4670111287758346,
+        "brier_score": 0.25161996853087565,
+        "log_loss": 0.6964159262761318,
+        "roc_auc": 0.4591282458929518,
+        "true_up_rate": 0.592,
+        "pred_up_rate": 0.608,
+        "mean_pred_prob": 0.5065058951377869,
+        "confusion_matrix": {
+          "tn": 36,
+          "fp": 66,
+          "fn": 62,
+          "tp": 86
+        }
+      },
+      "2024": {
+        "num_samples": 251,
+        "accuracy": 0.47410358565737054,
+        "balanced_accuracy": 0.4575838754943233,
+        "brier_score": 0.2506636793950464,
+        "log_loss": 0.6944716141306874,
+        "roc_auc": 0.4675341242505421,
+        "true_up_rate": 0.5338645418326693,
+        "pred_up_rate": 0.7410358565737052,
+        "mean_pred_prob": 0.5111746049497232,
+        "confusion_matrix": {
+          "tn": 25,
+          "fp": 92,
+          "fn": 40,
+          "tp": 94
+        }
+      }
+    }
+  }
+}

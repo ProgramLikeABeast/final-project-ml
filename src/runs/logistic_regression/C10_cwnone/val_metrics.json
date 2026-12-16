@@ -1,0 +1,81 @@
+{
+  "run_id": "C10_cwnone",
+  "evaluated_at_utc": "2026-12-16T23:40:51.354426+00:00",
+  "model_name": "logistic_regression",
+  "setup_name": "C10_cwnone",
+  "hyperparams": {
+    "model_name": "logistic_regression",
+    "C": 10.0,
+    "max_iter": 1000,
+    "class_weight": null,
+    "seed": 42
+  },
+  "val_split_summary": {
+    "split": "val",
+    "num_samples": 501,
+    "num_features": 22,
+    "first_date": "2023-01-03",
+    "last_date": "2024-12-30",
+    "class_1_up": 282,
+    "class_0_down_or_flat": 219,
+    "up_rate": 0.562874251497006,
+    "warmup_mode": "drop",
+    "num_warmup_dropped": 0,
+    "num_boundary_dropped": 1
+  },
+  "val_metrics": {
+    "overall": {
+      "num_samples": 501,
+      "accuracy": 0.5449101796407185,
+      "balanced_accuracy": 0.5131157097056251,
+      "brier_score": 0.2479426984823847,
+      "log_loss": 0.6889981179871946,
+      "roc_auc": 0.5132938242818744,
+      "true_up_rate": 0.562874251497006,
+      "pred_up_rate": 0.7544910179640718,
+      "mean_pred_prob": 0.5242122650406607,
+      "confusion_matrix": {
+        "tn": 57,
+        "fp": 162,
+        "fn": 66,
+        "tp": 216
+      }
+    },
+    "by_year": {
+      "2023": {
+        "num_samples": 250,
+        "accuracy": 0.544,
+        "balanced_accuracy": 0.48536036036036034,
+        "brier_score": 0.24886870512965784,
+        "log_loss": 0.69086604285559,
+        "roc_auc": 0.4544250132485427,
+        "true_up_rate": 0.592,
+        "pred_up_rate": 0.816,
+        "mean_pred_prob": 0.5309650571522423,
+        "confusion_matrix": {
+          "tn": 17,
+          "fp": 85,
+          "fn": 29,
+          "tp": 119
+        }
+      },
+      "2024": {
+        "num_samples": 251,
+        "accuracy": 0.545816733067729,
+        "balanced_accuracy": 0.5328804694476337,
+        "brier_score": 0.24702038110462263,
+        "log_loss": 0.6871376350505456,
+        "roc_auc": 0.5558106901390484,
+        "true_up_rate": 0.5338645418326693,
+        "pred_up_rate": 0.6932270916334662,
+        "mean_pred_prob": 0.5174863764833085,
+        "confusion_matrix": {
+          "tn": 40,
+          "fp": 77,
+          "fn": 37,
+          "tp": 97
+        }
+      }
+    }
+  }
+}

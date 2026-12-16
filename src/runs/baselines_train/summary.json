@@ -1,0 +1,661 @@
+{
+  "run_id": "baselines_train",
+  "created_at_utc": "2026-12-16T23:40:31.734186+00:00",
+  "data_sha256": "b3f4741f8f2d6a04adeec08216db4b7a803836442be7ac74caf91daa6e12db66",
+  "split": "train",
+  "seed": 42,
+  "train_up_rate": 0.5372689326177699,
+  "num_features": 22,
+  "split_summary": {
+    "split": "train",
+    "num_samples": 1677,
+    "num_features": 22,
+    "first_date": "2016-05-04",
+    "last_date": "2022-12-29",
+    "class_1_up": 901,
+    "class_0_down_or_flat": 776,
+    "up_rate": 0.5372689326177699,
+    "warmup_mode": "drop",
+    "num_warmup_dropped": 84,
+    "num_boundary_dropped": 1
+  },
+  "scaler": {
+    "feature_names": [
+      "ret_1d",
+      "ret_3d",
+      "ret_5d",
+      "ret_7d",
+      "ret_10d",
+      "ret_21d",
+      "ret_42d",
+      "ret_84d",
+      "ma_ratio_10",
+      "ma_ratio_21",
+      "ma_ratio_42",
+      "ma_ratio_84",
+      "vol_7d",
+      "vol_21d",
+      "vol_42d",
+      "vol_84d",
+      "rel_vol_21",
+      "hl_range",
+      "oc_ret",
+      "vix_close",
+      "vix_ret_1d",
+      "vix_ma_ratio_21"
+    ],
+    "mean": [
+      0.0003700241962498174,
+      0.001090549496537,
+      0.0018126522577277871,
+      0.0025375219754751664,
+      0.0036241028101850242,
+      0.007957009915821727,
+      0.016122209378492198,
+      0.03312827726213607,
+      0.0017037998406750272,
+      0.0038805818040351728,
+      0.00813710932273971,
+      0.016587766901763123,
+      0.009361953539184526,
+      0.009783511407453963,
+      0.010046129995699407,
+      0.010315993318778856,
+      -0.04646973916417267,
+      0.011700328500877738,
+      0.00011796986951245449,
+      19.087489569407527,
+      0.00018961682910156527,
+      0.0077859568051803696
+    ],
+    "std": [
+      0.01216084679865914,
+      0.019564186811286594,
+      0.02492509065783013,
+      0.029000730611054404,
+      0.035033965074756056,
+      0.05056140382598893,
+      0.06523573568694271,
+      0.08040405289965954,
+      0.018500826566163028,
+      0.027759638065858086,
+      0.03760494995636071,
+      0.047994016263594896,
+      0.008039719085712924,
+      0.007259661337072294,
+      0.006804756852519483,
+      0.0061933028206886415,
+      0.3279548841639043,
+      0.009678631023883506,
+      0.008716723367282785,
+      8.37384666837993,
+      0.08217204051713588,
+      0.18276352656094516
+    ],
+    "clip_value": 10.0
+  },
+  "metrics": {
+    "always_up": {
+      "num_samples": 1677,
+      "accuracy": 0.5372689326177699,
+      "balanced_accuracy": 0.5,
+      "brier_score": 0.4627310673822302,
+      "log_loss": 7.458343658707284,
+      "roc_auc": 0.5,
+      "true_up_rate": 0.5372689326177699,
+      "pred_up_rate": 1.0,
+      "mean_pred_prob": 1.0,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 776,
+        "fn": 0,
+        "tp": 901
+      },
+      "strategy": "always_up",
+      "label": "Always Up (p=1.0)"
+    },
+    "train_base_rate": {
+      "num_samples": 1677,
+      "accuracy": 0.5372689326177699,
+      "balanced_accuracy": 0.5,
+      "brier_score": 0.24861102666153218,
+      "log_loss": 0.6903666558200542,
+      "roc_auc": 0.5,
+      "true_up_rate": 0.5372689326177699,
+      "pred_up_rate": 1.0,
+      "mean_pred_prob": 0.5372689326177699,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 776,
+        "fn": 0,
+        "tp": 901
+      },
+      "strategy": "train_base_rate",
+      "label": "Train Base Rate (p=0.537)"
+    },
+    "previous_direction": {
+      "num_samples": 1677,
+      "accuracy": 0.4991055456171735,
+      "balanced_accuracy": 0.49630708147876923,
+      "brier_score": 0.5008944543828264,
+      "log_loss": 8.073464776819359,
+      "roc_auc": 0.4963070814787693,
+      "true_up_rate": 0.5372689326177699,
+      "pred_up_rate": 0.5372689326177699,
+      "mean_pred_prob": 0.5372689326177699,
+      "confusion_matrix": {
+        "tn": 356,
+        "fp": 420,
+        "fn": 420,
+        "tp": 481
+      },
+      "strategy": "previous_direction",
+      "label": "Previous Direction"
+    },
+    "random_guess": {
+      "num_samples": 1677,
+      "accuracy": 0.4979129397734049,
+      "balanced_accuracy": 0.49734258612995863,
+      "brier_score": 0.25,
+      "log_loss": 0.6931471805599453,
+      "roc_auc": 0.5,
+      "true_up_rate": 0.5372689326177699,
+      "pred_up_rate": 0.507453786523554,
+      "mean_pred_prob": 0.5,
+      "confusion_matrix": {
+        "tn": 380,
+        "fp": 396,
+        "fn": 446,
+        "tp": 455
+      },
+      "strategy": "random_guess",
+      "label": "Random Guess (seed=42)"
+    }
+  },
+  "by_year": {
+    "always_up": {
+      "2016": {
+        "num_samples": 168,
+        "accuracy": 0.5476190476190477,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4523809523809524,
+        "log_loss": 7.291519516147836,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 1.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 76,
+          "fn": 0,
+          "tp": 92
+        }
+      },
+      "2017": {
+        "num_samples": 251,
+        "accuracy": 0.5338645418326693,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.46613545816733065,
+        "log_loss": 7.513215954676127,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5338645418326693,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 1.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 117,
+          "fn": 0,
+          "tp": 134
+        }
+      },
+      "2018": {
+        "num_samples": 251,
+        "accuracy": 0.5059760956175299,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4940239043824701,
+        "log_loss": 7.962724595554186,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5059760956175299,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 1.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 124,
+          "fn": 0,
+          "tp": 127
+        }
+      },
+      "2019": {
+        "num_samples": 252,
+        "accuracy": 0.5476190476190477,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4523809523809524,
+        "log_loss": 7.291519516147834,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 1.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 114,
+          "fn": 0,
+          "tp": 138
+        }
+      },
+      "2020": {
+        "num_samples": 253,
+        "accuracy": 0.5770750988142292,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.42292490118577075,
+        "log_loss": 6.816744068414472,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5770750988142292,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 1.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 107,
+          "fn": 0,
+          "tp": 146
+        }
+      },
+      "2021": {
+        "num_samples": 252,
+        "accuracy": 0.5476190476190477,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4523809523809524,
+        "log_loss": 7.291519516147834,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 1.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 114,
+          "fn": 0,
+          "tp": 138
+        }
+      },
+      "2022": {
+        "num_samples": 250,
+        "accuracy": 0.504,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.496,
+        "log_loss": 7.994575493536403,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.504,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 1.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 124,
+          "fn": 0,
+          "tp": 126
+        }
+      }
+    },
+    "train_base_rate": {
+      "2016": {
+        "num_samples": 168,
+        "accuracy": 0.5476190476190477,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.2478395511843946,
+        "log_loss": 0.6888208378119486,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 0.5372689326177698,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 76,
+          "fn": 0,
+          "tp": 92
+        }
+      },
+      "2017": {
+        "num_samples": 251,
+        "accuracy": 0.5338645418326693,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.2488647826830811,
+        "log_loss": 0.6908751109030739,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5338645418326693,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 0.5372689326177698,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 117,
+          "fn": 0,
+          "tp": 134
+        }
+      },
+      "2018": {
+        "num_samples": 251,
+        "accuracy": 0.5059760956175299,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.2509435279286938,
+        "log_loss": 0.6950403266878381,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5059760956175299,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 0.5372689326177698,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 124,
+          "fn": 0,
+          "tp": 127
+        }
+      },
+      "2019": {
+        "num_samples": 252,
+        "accuracy": 0.5476190476190477,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.2478395511843946,
+        "log_loss": 0.6888208378119486,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 0.5372689326177699,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 114,
+          "fn": 0,
+          "tp": 138
+        }
+      },
+      "2020": {
+        "num_samples": 253,
+        "accuracy": 0.5770750988142292,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.24564396001003697,
+        "log_loss": 0.6844214959322139,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5770750988142292,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 0.53726893261777,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 107,
+          "fn": 0,
+          "tp": 146
+        }
+      },
+      "2021": {
+        "num_samples": 252,
+        "accuracy": 0.5476190476190477,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.24783955118439457,
+        "log_loss": 0.6888208378119486,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 0.5372689326177699,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 114,
+          "fn": 0,
+          "tp": 138
+        }
+      },
+      "2022": {
+        "num_samples": 250,
+        "accuracy": 0.504,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.25109082187752574,
+        "log_loss": 0.6953354619777301,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.504,
+        "pred_up_rate": 1.0,
+        "mean_pred_prob": 0.5372689326177699,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 124,
+          "fn": 0,
+          "tp": 126
+        }
+      }
+    },
+    "previous_direction": {
+      "2016": {
+        "num_samples": 168,
+        "accuracy": 0.4642857142857143,
+        "balanced_accuracy": 0.45938215102974833,
+        "brier_score": 0.5357142857142857,
+        "log_loss": 8.634694145297235,
+        "roc_auc": 0.45938215102974833,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 0.5476190476190477,
+        "mean_pred_prob": 0.5476190476190477,
+        "confusion_matrix": {
+          "tn": 31,
+          "fp": 45,
+          "fn": 45,
+          "tp": 47
+        }
+      },
+      "2017": {
+        "num_samples": 251,
+        "accuracy": 0.5139442231075697,
+        "balanced_accuracy": 0.5117042990177318,
+        "brier_score": 0.4860557768924303,
+        "log_loss": 7.8342935551753925,
+        "roc_auc": 0.5117042990177318,
+        "true_up_rate": 0.5338645418326693,
+        "pred_up_rate": 0.5338645418326693,
+        "mean_pred_prob": 0.5338645418326693,
+        "confusion_matrix": {
+          "tn": 56,
+          "fp": 61,
+          "fn": 61,
+          "tp": 73
+        }
+      },
+      "2018": {
+        "num_samples": 251,
+        "accuracy": 0.5537848605577689,
+        "balanced_accuracy": 0.5537211074422148,
+        "brier_score": 0.44621513944223107,
+        "log_loss": 7.19213835393151,
+        "roc_auc": 0.5537211074422148,
+        "true_up_rate": 0.5059760956175299,
+        "pred_up_rate": 0.5059760956175299,
+        "mean_pred_prob": 0.5059760956175299,
+        "confusion_matrix": {
+          "tn": 68,
+          "fp": 56,
+          "fn": 56,
+          "tp": 71
+        }
+      },
+      "2019": {
+        "num_samples": 252,
+        "accuracy": 0.5158730158730159,
+        "balanced_accuracy": 0.5114416475972541,
+        "brier_score": 0.48412698412698413,
+        "log_loss": 7.803205089083428,
+        "roc_auc": 0.5114416475972541,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 0.5476190476190477,
+        "mean_pred_prob": 0.5476190476190477,
+        "confusion_matrix": {
+          "tn": 53,
+          "fp": 61,
+          "fn": 61,
+          "tp": 77
+        }
+      },
+      "2020": {
+        "num_samples": 253,
+        "accuracy": 0.4268774703557312,
+        "balanced_accuracy": 0.4123031622071438,
+        "brier_score": 0.5731225296442688,
+        "log_loss": 9.237643795365143,
+        "roc_auc": 0.4123031622071438,
+        "true_up_rate": 0.5770750988142292,
+        "pred_up_rate": 0.5810276679841897,
+        "mean_pred_prob": 0.5810276679841897,
+        "confusion_matrix": {
+          "tn": 34,
+          "fp": 73,
+          "fn": 72,
+          "tp": 74
+        }
+      },
+      "2021": {
+        "num_samples": 252,
+        "accuracy": 0.4880952380952381,
+        "balanced_accuracy": 0.48379099923722346,
+        "brier_score": 0.5119047619047619,
+        "log_loss": 8.250929965505202,
+        "roc_auc": 0.4837909992372235,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 0.5436507936507936,
+        "mean_pred_prob": 0.5436507936507936,
+        "confusion_matrix": {
+          "tn": 50,
+          "fp": 64,
+          "fn": 65,
+          "tp": 73
+        }
+      },
+      "2022": {
+        "num_samples": 250,
+        "accuracy": 0.52,
+        "balanced_accuracy": 0.5199692780337941,
+        "brier_score": 0.48,
+        "log_loss": 7.736685964586323,
+        "roc_auc": 0.5199692780337941,
+        "true_up_rate": 0.504,
+        "pred_up_rate": 0.504,
+        "mean_pred_prob": 0.504,
+        "confusion_matrix": {
+          "tn": 64,
+          "fp": 60,
+          "fn": 60,
+          "tp": 66
+        }
+      }
+    },
+    "random_guess": {
+      "2016": {
+        "num_samples": 168,
+        "accuracy": 0.5357142857142857,
+        "balanced_accuracy": 0.5337528604118993,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599453,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 0.5238095238095238,
+        "mean_pred_prob": 0.5,
+        "confusion_matrix": {
+          "tn": 39,
+          "fp": 37,
+          "fn": 41,
+          "tp": 51
+        }
+      },
+      "2017": {
+        "num_samples": 251,
+        "accuracy": 0.46613545816733065,
+        "balanced_accuracy": 0.4696389845643577,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599454,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5338645418326693,
+        "pred_up_rate": 0.44621513944223107,
+        "mean_pred_prob": 0.5,
+        "confusion_matrix": {
+          "tn": 61,
+          "fp": 56,
+          "fn": 78,
+          "tp": 56
+        }
+      },
+      "2018": {
+        "num_samples": 251,
+        "accuracy": 0.4900398406374502,
+        "balanced_accuracy": 0.4896812293624587,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599454,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5059760956175299,
+        "pred_up_rate": 0.5298804780876494,
+        "mean_pred_prob": 0.5,
+        "confusion_matrix": {
+          "tn": 57,
+          "fp": 67,
+          "fn": 61,
+          "tp": 66
+        }
+      },
+      "2019": {
+        "num_samples": 252,
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.4954233409610984,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599454,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 0.5476190476190477,
+        "mean_pred_prob": 0.5,
+        "confusion_matrix": {
+          "tn": 51,
+          "fp": 63,
+          "fn": 63,
+          "tp": 75
+        }
+      },
+      "2020": {
+        "num_samples": 253,
+        "accuracy": 0.48616600790513836,
+        "balanced_accuracy": 0.48364485981308414,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599454,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5770750988142292,
+        "pred_up_rate": 0.5138339920948617,
+        "mean_pred_prob": 0.5,
+        "confusion_matrix": {
+          "tn": 50,
+          "fp": 57,
+          "fn": 73,
+          "tp": 73
+        }
+      },
+      "2021": {
+        "num_samples": 252,
+        "accuracy": 0.503968253968254,
+        "balanced_accuracy": 0.5005720823798627,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599454,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.5476190476190477,
+        "pred_up_rate": 0.5357142857142857,
+        "mean_pred_prob": 0.5,
+        "confusion_matrix": {
+          "tn": 53,
+          "fp": 61,
+          "fn": 64,
+          "tp": 74
+        }
+      },
+      "2022": {
+        "num_samples": 250,
+        "accuracy": 0.516,
+        "balanced_accuracy": 0.5163210445468509,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599454,
+        "roc_auc": 0.5,
+        "true_up_rate": 0.504,
+        "pred_up_rate": 0.46,
+        "mean_pred_prob": 0.5,
+        "confusion_matrix": {
+          "tn": 69,
+          "fp": 55,
+          "fn": 66,
+          "tp": 60
+        }
+      }
+    }
+  }
+}
