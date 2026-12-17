@@ -1,4 +1,4 @@
-# Predicting SPY's Next-Day Direction with Machine Learning
+# Machine Learning for SPY Direction Prediction
 
 CS 6140: Machine Learning Final Project (Northeastern University) — Yang Xu.
 
