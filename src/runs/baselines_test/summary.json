@@ -1,6 +1,6 @@
 {
   "run_id": "baselines_test",
-  "created_at_utc": "2026-12-16T23:40:31.795154+00:00",
+  "created_at_utc": "2026-12-17T05:48:30.738789+00:00",
   "data_sha256": "b3f4741f8f2d6a04adeec08216db4b7a803836442be7ac74caf91daa6e12db66",
   "split": "test",
   "seed": 42,
@@ -110,9 +110,7 @@
         "fp": 235,
         "fn": 0,
         "tp": 254
-      },
-      "strategy": "always_up",
-      "label": "Always Up (p=1.0)"
+      }
     },
     "train_base_rate": {
       "num_samples": 489,
@@ -129,9 +127,7 @@
         "fp": 235,
         "fn": 0,
         "tp": 254
-      },
-      "strategy": "train_base_rate",
-      "label": "Train Base Rate (p=0.537)"
+      }
     },
     "previous_direction": {
       "num_samples": 489,
@@ -148,9 +144,7 @@
         "fp": 119,
         "fn": 119,
         "tp": 135
-      },
-      "strategy": "previous_direction",
-      "label": "Previous Direction"
+      }
     },
     "random_guess": {
       "num_samples": 489,
@@ -167,9 +161,7 @@
         "fp": 106,
         "fn": 122,
         "tp": 132
-      },
-      "strategy": "random_guess",
-      "label": "Random Guess (seed=42)"
+      }
     }
   },
   "by_year": {

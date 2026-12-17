@@ -329,21 +329,3 @@ def build_split_dataset(
         num_warmup_dropped=num_warmup_dropped,
         num_boundary_dropped=len(dropped_boundary),
     )
-
-
-def prepare_all_splits(
-    env: TradingEnvironment,
-    warmup_mode: str = "drop",
-    clip_value: float = 10.0,
-) -> tuple[dict[str, SplitDataset], FeatureScaler]:
-    """Build train, val, and test SplitDatasets using a single train-fitted FeatureScaler."""
-    train_ds = build_split_dataset(
-        env, split="train", scaler=None, warmup_mode=warmup_mode, clip_value=clip_value
-    )
-    val_ds = build_split_dataset(
-        env, split="val", scaler=train_ds.scaler, warmup_mode=warmup_mode, clip_value=clip_value
-    )
-    test_ds = build_split_dataset(
-        env, split="test", scaler=train_ds.scaler, warmup_mode=warmup_mode, clip_value=clip_value
-    )
-    return {"train": train_ds, "val": val_ds, "test": test_ds}, train_ds.scaler

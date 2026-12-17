@@ -18,38 +18,18 @@ from typing import Any
 
 import pandas as pd
 
-DEFAULT_PROCESSED_DIR = Path("data/processed")
-DEFAULT_RAW_SPY_CSV = Path("data/raw/spy_daily_raw.csv")
-DEFAULT_RAW_VIX_CSV = Path("data/raw/vix_daily_raw.csv")
+from file_env import PROCESSED_DIR, list_split_csvs
+
 DEFAULT_LOOKBACK = 84
 
 VALID_SPLITS: tuple[str, ...] = ("train", "val", "test")
 VALID_LABEL_MODES: tuple[str, ...] = ("open_to_close", "close_to_close")
 
-SPLIT_YEAR_RANGES: dict[str, tuple[int, int]] = {
-    "train": (2016, 2022),
-    "val": (2023, 2024),
-    "test": (2025, 2026),
-}
-
-
-def _resolve_split_from_year(year: int) -> str:
-    for split_name, (start_y, end_y) in SPLIT_YEAR_RANGES.items():
-        if start_y <= year <= end_y:
-            return split_name
-    raise ValueError(f"Year {year} does not belong to any configured split: {SPLIT_YEAR_RANGES}")
-
 
 def _load_split_csvs(processed_dir: Path, prefix: str) -> pd.DataFrame:
     frames: list[pd.DataFrame] = []
     for split_name in VALID_SPLITS:
-        split_dir = processed_dir / split_name
-        if not split_dir.is_dir():
-            raise FileNotFoundError(f"Expected split directory not found: {split_dir}")
-        csv_files = sorted(split_dir.glob(f"{prefix}_*.csv"))
-        if not csv_files:
-            raise FileNotFoundError(f"No '{prefix}_*.csv' files found in {split_dir}")
-        for csv_path in csv_files:
+        for csv_path in list_split_csvs(split_name, prefix=prefix, processed_dir=processed_dir):
             df_part = pd.read_csv(csv_path)
             df_part["split"] = split_name
             frames.append(df_part)
@@ -64,9 +44,7 @@ class TradingEnvironment:
 
     def __init__(
         self,
-        processed_dir: Path | str | None = DEFAULT_PROCESSED_DIR,
-        raw_spy_csv: Path | str | None = None,
-        raw_vix_csv: Path | str | None = None,
+        processed_dir: Path = PROCESSED_DIR,
         lookback: int = DEFAULT_LOOKBACK,
         label_mode: str = "open_to_close",
     ) -> None:
@@ -78,18 +56,8 @@ class TradingEnvironment:
         self.lookback = int(lookback)
         self.label_mode = label_mode
 
-        if raw_spy_csv is not None and raw_vix_csv is not None:
-            spy_df = pd.read_csv(Path(raw_spy_csv))
-            vix_df = pd.read_csv(Path(raw_vix_csv))
-            spy_df["Date"] = pd.to_datetime(spy_df["Date"]).dt.strftime("%Y-%m-%d")
-            spy_df = spy_df.sort_values("Date", kind="mergesort").reset_index(drop=True)
-            spy_df["split"] = pd.to_datetime(spy_df["Date"]).dt.year.map(_resolve_split_from_year)
-            vix_df["Date"] = pd.to_datetime(vix_df["Date"]).dt.strftime("%Y-%m-%d")
-            vix_df = vix_df.sort_values("Date", kind="mergesort").drop_duplicates(subset=["Date"], keep="last")
-        else:
-            base_dir = Path(processed_dir or DEFAULT_PROCESSED_DIR)
-            spy_df = _load_split_csvs(base_dir, prefix="spy_daily")
-            vix_df = _load_split_csvs(base_dir, prefix="vix_daily")
+        spy_df = _load_split_csvs(Path(processed_dir), prefix="spy_daily")
+        vix_df = _load_split_csvs(Path(processed_dir), prefix="vix_daily")
 
         vix_col = "VIX_Close" if "VIX_Close" in vix_df.columns else "Close"
         vix_aligned = vix_df[["Date", vix_col]].rename(columns={vix_col: "VIX_Close"})
@@ -176,10 +144,6 @@ class TradingEnvironment:
         curr_close = float(self.df.at[idx, "Close"])
         return int(float(next_row["Close"]) > curr_close)
 
-    def get_window_and_label(self, idx: int) -> tuple[pd.DataFrame, int]:
-        """Convenience method returning (causal_window_df, y_t) for a valid labeled index."""
-        return self.get_window(idx), self.get_label(idx)
-
     def get_row_info(self, idx: int) -> dict[str, Any]:
         """Return strictly causal day-t metadata for logging and baseline evaluation."""
         if idx < 0 or idx >= self._num_rows:
@@ -204,32 +168,3 @@ class TradingEnvironment:
             "is_warmup": self.is_warmup_index(idx),
             "window_len": min(idx + 1, self.lookback + 1),
         }
-
-    def summary(self) -> dict[str, Any]:
-        """Return per-split row counts, valid counts, and boundary-dropped counts."""
-        splits_info: dict[str, Any] = {}
-        for split_name in VALID_SPLITS:
-            mask = self.df["split"] == split_name
-            raw_count = int(mask.sum())
-            valid_indices = self.get_split_indices(split_name)
-            dropped_indices = self.get_dropped_boundary_indices(split_name)
-            first_date = str(self.df.loc[valid_indices[0], "Date"]) if valid_indices else None
-            last_date = str(self.df.loc[valid_indices[-1], "Date"]) if valid_indices else None
-            splits_info[split_name] = {
-                "raw_days": raw_count,
-                "valid_labeled_days": len(valid_indices),
-                "boundary_dropped_days": len(dropped_indices),
-                "boundary_dropped_dates": [str(self.df.at[i, "Date"]) for i in dropped_indices],
-                "first_valid_date": first_date,
-                "last_valid_date": last_date,
-            }
-        return {
-            "total_rows": self._num_rows,
-            "lookback": self.lookback,
-            "label_mode": self.label_mode,
-            "splits": splits_info,
-        }
-
-
-# Backward-friendly alias
-SpyMarketEnv = TradingEnvironment

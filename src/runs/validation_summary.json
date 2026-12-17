@@ -1,12 +1,12 @@
 {
-  "evaluated_at_utc": "2026-12-16T23:41:01.097191+00:00",
+  "evaluated_at_utc": "2026-12-17T05:48:46.117697+00:00",
   "select_metric": "val_brier",
   "num_runs_evaluated": 70,
   "best_per_model": {
     "logistic_regression": {
-      "run_id": "C0p001_cwnone",
+      "run_id": "C=0.001_cw=none",
       "model_name": "logistic_regression",
-      "setup_name": "C0p001_cwnone",
+      "setup_name": "C=0.001_cw=none",
       "train_acc": 0.5372689326177699,
       "train_brier": 0.24825995625415828,
       "val_acc": 0.562874251497006,
@@ -15,12 +15,12 @@
       "val_log_loss": 0.6868550347786413,
       "val_roc_auc": 0.5017973379966968,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C0p001_cwnone"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=0.001_cw=none"
     },
     "mlp": {
-      "run_id": "h48x32x16_drop0p2_lr0p0003",
+      "run_id": "h=48x32x16_drop=0.2_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h48x32x16_drop0p2_lr0p0003",
+      "setup_name": "h=48x32x16_drop=0.2_lr=0.0003",
       "train_acc": 0.5378652355396542,
       "train_brier": 0.24662480509279788,
       "val_acc": 0.562874251497006,
@@ -29,12 +29,12 @@
       "val_log_loss": 0.6858671384264685,
       "val_roc_auc": 0.5148320865312996,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x32x16_drop0p2_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x32x16_drop=0.2_lr=0.0003"
     },
     "random_forest": {
-      "run_id": "n100_d2_leaf5",
+      "run_id": "n=100_d=2_leaf=5",
       "model_name": "random_forest",
-      "setup_name": "n100_d2_leaf5",
+      "setup_name": "n=100_d=2_leaf=5",
       "train_acc": 0.5468097793679189,
       "train_brier": 0.24393935657622817,
       "val_acc": 0.562874251497006,
@@ -43,12 +43,12 @@
       "val_log_loss": 0.6861808534330424,
       "val_roc_auc": 0.49766831827455554,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d2_leaf5"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=2_leaf=5"
     },
     "xgboost": {
-      "run_id": "d2_lr0p01_lam10",
+      "run_id": "d=2_lr=0.01_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d2_lr0p01_lam10",
+      "setup_name": "d=2_lr=0.01_lam=10",
       "train_acc": 0.5688729874776386,
       "train_brier": 0.2410027986540165,
       "val_acc": 0.5668662674650699,
@@ -57,7 +57,7 @@
       "val_log_loss": 0.6857852776792643,
       "val_roc_auc": 0.509019074451893,
       "val_pred_up_rate": 0.9800399201596807,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d2_lr0p01_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=2_lr=0.01_lam=10"
     }
   },
   "val_baselines": {
@@ -76,9 +76,7 @@
         "fp": 219,
         "fn": 0,
         "tp": 282
-      },
-      "strategy": "always_up",
-      "label": "Always Up (p=1.0)"
+      }
     },
     "train_base_rate": {
       "num_samples": 501,
@@ -95,9 +93,7 @@
         "fp": 219,
         "fn": 0,
         "tp": 282
-      },
-      "strategy": "train_base_rate",
-      "label": "Train Base Rate (p=0.537)"
+      }
     },
     "previous_direction": {
       "num_samples": 501,
@@ -114,9 +110,7 @@
         "fp": 126,
         "fn": 126,
         "tp": 156
-      },
-      "strategy": "previous_direction",
-      "label": "Previous Direction"
+      }
     },
     "random_guess": {
       "num_samples": 501,
@@ -133,9 +127,7 @@
         "fp": 109,
         "fn": 147,
         "tp": 135
-      },
-      "strategy": "random_guess",
-      "label": "Random Guess (seed=42)"
+      }
     }
   },
   "model_figures": {
@@ -146,9 +138,9 @@
   },
   "all_runs": [
     {
-      "run_id": "d2_lr0p01_lam10",
+      "run_id": "d=2_lr=0.01_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d2_lr0p01_lam10",
+      "setup_name": "d=2_lr=0.01_lam=10",
       "train_acc": 0.5688729874776386,
       "train_brier": 0.2410027986540165,
       "val_acc": 0.5668662674650699,
@@ -157,12 +149,12 @@
       "val_log_loss": 0.6857852776792643,
       "val_roc_auc": 0.509019074451893,
       "val_pred_up_rate": 0.9800399201596807,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d2_lr0p01_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=2_lr=0.01_lam=10"
     },
     {
-      "run_id": "h48x32x16_drop0p2_lr0p0003",
+      "run_id": "h=48x32x16_drop=0.2_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h48x32x16_drop0p2_lr0p0003",
+      "setup_name": "h=48x32x16_drop=0.2_lr=0.0003",
       "train_acc": 0.5378652355396542,
       "train_brier": 0.24662480509279788,
       "val_acc": 0.562874251497006,
@@ -171,12 +163,12 @@
       "val_log_loss": 0.6858671384264685,
       "val_roc_auc": 0.5148320865312996,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x32x16_drop0p2_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x32x16_drop=0.2_lr=0.0003"
     },
     {
-      "run_id": "n100_d2_leaf5",
+      "run_id": "n=100_d=2_leaf=5",
       "model_name": "random_forest",
-      "setup_name": "n100_d2_leaf5",
+      "setup_name": "n=100_d=2_leaf=5",
       "train_acc": 0.5468097793679189,
       "train_brier": 0.24393935657622817,
       "val_acc": 0.562874251497006,
@@ -185,12 +177,12 @@
       "val_log_loss": 0.6861808534330424,
       "val_roc_auc": 0.49766831827455554,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d2_leaf5"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=2_leaf=5"
     },
     {
-      "run_id": "h48x32x16_drop0p5_lr0p0003",
+      "run_id": "h=48x32x16_drop=0.5_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h48x32x16_drop0p5_lr0p0003",
+      "setup_name": "h=48x32x16_drop=0.5_lr=0.0003",
       "train_acc": 0.5372689326177699,
       "train_brier": 0.2478729817060567,
       "val_acc": 0.562874251497006,
@@ -199,12 +191,12 @@
       "val_log_loss": 0.6862406375196646,
       "val_roc_auc": 0.5197788140807669,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x32x16_drop0p5_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x32x16_drop=0.5_lr=0.0003"
     },
     {
-      "run_id": "n300_d2_leaf20",
+      "run_id": "n=300_d=2_leaf=20",
       "model_name": "random_forest",
-      "setup_name": "n300_d2_leaf20",
+      "setup_name": "n=300_d=2_leaf=20",
       "train_acc": 0.545020870602266,
       "train_brier": 0.24425172652177318,
       "val_acc": 0.562874251497006,
@@ -213,12 +205,12 @@
       "val_log_loss": 0.6863937436826942,
       "val_roc_auc": 0.5010686874574954,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d2_leaf20"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=2_leaf=20"
     },
     {
-      "run_id": "d2_lr0p01_lam1",
+      "run_id": "d=2_lr=0.01_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d2_lr0p01_lam1",
+      "setup_name": "d=2_lr=0.01_lam=1",
       "train_acc": 0.5843768634466309,
       "train_brier": 0.239626897305679,
       "val_acc": 0.5708582834331337,
@@ -227,12 +219,12 @@
       "val_log_loss": 0.6864199248069681,
       "val_roc_auc": 0.5029146021568056,
       "val_pred_up_rate": 0.9800399201596807,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d2_lr0p01_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=2_lr=0.01_lam=1"
     },
     {
-      "run_id": "h48x32x16_drop0p2_lr0p001",
+      "run_id": "h=48x32x16_drop=0.2_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h48x32x16_drop0p2_lr0p001",
+      "setup_name": "h=48x32x16_drop=0.2_lr=0.001",
       "train_acc": 0.5396541443053071,
       "train_brier": 0.24529620905281146,
       "val_acc": 0.562874251497006,
@@ -241,12 +233,12 @@
       "val_log_loss": 0.6864312275167518,
       "val_roc_auc": 0.5156093137731144,
       "val_pred_up_rate": 0.9880239520958084,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x32x16_drop0p2_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x32x16_drop=0.2_lr=0.001"
     },
     {
-      "run_id": "n100_d2_leaf20",
+      "run_id": "n=100_d=2_leaf=20",
       "model_name": "random_forest",
-      "setup_name": "n100_d2_leaf20",
+      "setup_name": "n=100_d=2_leaf=20",
       "train_acc": 0.5468097793679189,
       "train_brier": 0.24408692699612908,
       "val_acc": 0.562874251497006,
@@ -255,12 +247,12 @@
       "val_log_loss": 0.6865335239036118,
       "val_roc_auc": 0.4953366365491111,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d2_leaf20"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=2_leaf=20"
     },
     {
-      "run_id": "h48x32x16_drop0p5_lr0p001",
+      "run_id": "h=48x32x16_drop=0.5_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h48x32x16_drop0p5_lr0p001",
+      "setup_name": "h=48x32x16_drop=0.5_lr=0.001",
       "train_acc": 0.5372689326177699,
       "train_brier": 0.2478841332356002,
       "val_acc": 0.562874251497006,
@@ -269,12 +261,12 @@
       "val_log_loss": 0.6865692180703806,
       "val_roc_auc": 0.49303733929207555,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x32x16_drop0p5_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x32x16_drop=0.5_lr=0.001"
     },
     {
-      "run_id": "n300_d2_leaf5",
+      "run_id": "n=300_d=2_leaf=5",
       "model_name": "random_forest",
-      "setup_name": "n300_d2_leaf5",
+      "setup_name": "n=300_d=2_leaf=5",
       "train_acc": 0.5456171735241503,
       "train_brier": 0.24406016230195215,
       "val_acc": 0.562874251497006,
@@ -283,12 +275,12 @@
       "val_log_loss": 0.686654161244827,
       "val_roc_auc": 0.49047896628776844,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d2_leaf5"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=2_leaf=5"
     },
     {
-      "run_id": "C0p001_cwnone",
+      "run_id": "C=0.001_cw=none",
       "model_name": "logistic_regression",
-      "setup_name": "C0p001_cwnone",
+      "setup_name": "C=0.001_cw=none",
       "train_acc": 0.5372689326177699,
       "train_brier": 0.24825995625415828,
       "val_acc": 0.562874251497006,
@@ -297,12 +289,12 @@
       "val_log_loss": 0.6868550347786413,
       "val_roc_auc": 0.5017973379966968,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C0p001_cwnone"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=0.001_cw=none"
     },
     {
-      "run_id": "n300_d2_leaf50",
+      "run_id": "n=300_d=2_leaf=50",
       "model_name": "random_forest",
-      "setup_name": "n300_d2_leaf50",
+      "setup_name": "n=300_d=2_leaf=50",
       "train_acc": 0.5438282647584973,
       "train_brier": 0.24478296879960196,
       "val_acc": 0.562874251497006,
@@ -311,12 +303,12 @@
       "val_log_loss": 0.6869306990396249,
       "val_roc_auc": 0.4883092069043687,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d2_leaf50"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=2_leaf=50"
     },
     {
-      "run_id": "n100_d2_leaf50",
+      "run_id": "n=100_d=2_leaf=50",
       "model_name": "random_forest",
-      "setup_name": "n100_d2_leaf50",
+      "setup_name": "n=100_d=2_leaf=50",
       "train_acc": 0.545020870602266,
       "train_brier": 0.24475929576126657,
       "val_acc": 0.562874251497006,
@@ -325,12 +317,12 @@
       "val_log_loss": 0.6869416128834988,
       "val_roc_auc": 0.4895074322354999,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d2_leaf50"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=2_leaf=50"
     },
     {
-      "run_id": "n300_d4_leaf20",
+      "run_id": "n=300_d=4_leaf=20",
       "model_name": "random_forest",
-      "setup_name": "n300_d4_leaf20",
+      "setup_name": "n=300_d=4_leaf=20",
       "train_acc": 0.6153846153846154,
       "train_brier": 0.2345205414813472,
       "val_acc": 0.564870259481038,
@@ -339,12 +331,12 @@
       "val_log_loss": 0.6871554261278393,
       "val_roc_auc": 0.49663201528546913,
       "val_pred_up_rate": 0.9900199600798403,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d4_leaf20"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=4_leaf=20"
     },
     {
-      "run_id": "n100_d4_leaf5",
+      "run_id": "n=100_d=4_leaf=5",
       "model_name": "random_forest",
-      "setup_name": "n100_d4_leaf5",
+      "setup_name": "n=100_d=4_leaf=5",
       "train_acc": 0.6219439475253429,
       "train_brier": 0.23282962952018474,
       "val_acc": 0.5548902195608783,
@@ -353,12 +345,12 @@
       "val_log_loss": 0.6873185406623732,
       "val_roc_auc": 0.492713494607986,
       "val_pred_up_rate": 0.9800399201596807,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d4_leaf5"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=4_leaf=5"
     },
     {
-      "run_id": "h128x64_drop0p5_lr0p001",
+      "run_id": "h=128x64_drop=0.5_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h128x64_drop0p5_lr0p001",
+      "setup_name": "h=128x64_drop=0.5_lr=0.001",
       "train_acc": 0.5372689326177699,
       "train_brier": 0.24755404192532826,
       "val_acc": 0.562874251497006,
@@ -367,12 +359,12 @@
       "val_log_loss": 0.6873958361485563,
       "val_roc_auc": 0.4854755659185854,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h128x64_drop0p5_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=128x64_drop=0.5_lr=0.001"
     },
     {
-      "run_id": "n100_d4_leaf20",
+      "run_id": "n=100_d=4_leaf=20",
       "model_name": "random_forest",
-      "setup_name": "n100_d4_leaf20",
+      "setup_name": "n=100_d=4_leaf=20",
       "train_acc": 0.6195587358378056,
       "train_brier": 0.23457986975061904,
       "val_acc": 0.5608782435129741,
@@ -381,12 +373,12 @@
       "val_log_loss": 0.6874841591244025,
       "val_roc_auc": 0.48706240487062413,
       "val_pred_up_rate": 0.9700598802395209,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d4_leaf20"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=4_leaf=20"
     },
     {
-      "run_id": "h128x64_drop0p2_lr0p001",
+      "run_id": "h=128x64_drop=0.2_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h128x64_drop0p2_lr0p001",
+      "setup_name": "h=128x64_drop=0.2_lr=0.001",
       "train_acc": 0.5390578413834228,
       "train_brier": 0.24648469545850843,
       "val_acc": 0.562874251497006,
@@ -395,12 +387,12 @@
       "val_log_loss": 0.6877038156571678,
       "val_roc_auc": 0.4800187829916772,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h128x64_drop0p2_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=128x64_drop=0.2_lr=0.001"
     },
     {
-      "run_id": "C0p01_cwnone",
+      "run_id": "C=0.01_cw=none",
       "model_name": "logistic_regression",
-      "setup_name": "C0p01_cwnone",
+      "setup_name": "C=0.01_cw=none",
       "train_acc": 0.5384615384615384,
       "train_brier": 0.24759461023145035,
       "val_acc": 0.564870259481038,
@@ -409,12 +401,12 @@
       "val_log_loss": 0.6879203351270753,
       "val_roc_auc": 0.49454321707309173,
       "val_pred_up_rate": 0.9860279441117764,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C0p01_cwnone"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=0.01_cw=none"
     },
     {
-      "run_id": "n300_d4_leaf5",
+      "run_id": "n=300_d=4_leaf=5",
       "model_name": "random_forest",
-      "setup_name": "n300_d4_leaf5",
+      "setup_name": "n=300_d=4_leaf=5",
       "train_acc": 0.6302921884317233,
       "train_brier": 0.23209212467476892,
       "val_acc": 0.5668662674650699,
@@ -423,12 +415,12 @@
       "val_log_loss": 0.6879569463631751,
       "val_roc_auc": 0.4833219987693902,
       "val_pred_up_rate": 0.9840319361277445,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d4_leaf5"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=4_leaf=5"
     },
     {
-      "run_id": "n300_d4_leaf50",
+      "run_id": "n=300_d=4_leaf=50",
       "model_name": "random_forest",
-      "setup_name": "n300_d4_leaf50",
+      "setup_name": "n=300_d=4_leaf=50",
       "train_acc": 0.5873583780560525,
       "train_brier": 0.23761160327794575,
       "val_acc": 0.5668662674650699,
@@ -437,12 +429,12 @@
       "val_log_loss": 0.6880977492848959,
       "val_roc_auc": 0.4776061400952103,
       "val_pred_up_rate": 0.9880239520958084,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d4_leaf50"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=4_leaf=50"
     },
     {
-      "run_id": "d3_lr0p01_lam10",
+      "run_id": "d=3_lr=0.01_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d3_lr0p01_lam10",
+      "setup_name": "d=3_lr=0.01_lam=10",
       "train_acc": 0.627906976744186,
       "train_brier": 0.23365600310356174,
       "val_acc": 0.5469061876247505,
@@ -451,12 +443,12 @@
       "val_log_loss": 0.688250922833321,
       "val_roc_auc": 0.49295637812105314,
       "val_pred_up_rate": 0.9201596806387226,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d3_lr0p01_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=3_lr=0.01_lam=10"
     },
     {
-      "run_id": "h128x64_drop0p2_lr0p0003",
+      "run_id": "h=128x64_drop=0.2_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h128x64_drop0p2_lr0p0003",
+      "setup_name": "h=128x64_drop=0.2_lr=0.0003",
       "train_acc": 0.5402504472271914,
       "train_brier": 0.24803492720802567,
       "val_acc": 0.562874251497006,
@@ -465,12 +457,12 @@
       "val_log_loss": 0.6882591090817516,
       "val_roc_auc": 0.46933190841672334,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h128x64_drop0p2_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=128x64_drop=0.2_lr=0.0003"
     },
     {
-      "run_id": "d3_lr0p01_lam1",
+      "run_id": "d=3_lr=0.01_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d3_lr0p01_lam1",
+      "setup_name": "d=3_lr=0.01_lam=1",
       "train_acc": 0.6493738819320215,
       "train_brier": 0.2309163019499867,
       "val_acc": 0.5508982035928144,
@@ -479,12 +471,12 @@
       "val_log_loss": 0.6885094690077282,
       "val_roc_auc": 0.4942679490916157,
       "val_pred_up_rate": 0.9121756487025948,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d3_lr0p01_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=3_lr=0.01_lam=1"
     },
     {
-      "run_id": "n100_d4_leaf50",
+      "run_id": "n=100_d=4_leaf=50",
       "model_name": "random_forest",
-      "setup_name": "n100_d4_leaf50",
+      "setup_name": "n=100_d=4_leaf=50",
       "train_acc": 0.5891472868217055,
       "train_brier": 0.23782427455349286,
       "val_acc": 0.5548902195608783,
@@ -493,12 +485,12 @@
       "val_log_loss": 0.6886727630008428,
       "val_roc_auc": 0.47642410699828364,
       "val_pred_up_rate": 0.9760479041916168,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d4_leaf50"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=4_leaf=50"
     },
     {
-      "run_id": "h128x64_drop0p5_lr0p0003",
+      "run_id": "h=128x64_drop=0.5_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h128x64_drop0p5_lr0p0003",
+      "setup_name": "h=128x64_drop=0.5_lr=0.0003",
       "train_acc": 0.5390578413834228,
       "train_brier": 0.24836284715707285,
       "val_acc": 0.562874251497006,
@@ -507,12 +499,12 @@
       "val_log_loss": 0.6887630001641804,
       "val_roc_auc": 0.47854528967906995,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h128x64_drop0p5_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=128x64_drop=0.5_lr=0.0003"
     },
     {
-      "run_id": "C0p1_cwnone",
+      "run_id": "C=0.1_cw=none",
       "model_name": "logistic_regression",
-      "setup_name": "C0p1_cwnone",
+      "setup_name": "C=0.1_cw=none",
       "train_acc": 0.5485986881335718,
       "train_brier": 0.24693859932002155,
       "val_acc": 0.5249500998003992,
@@ -521,12 +513,12 @@
       "val_log_loss": 0.6889310010200838,
       "val_roc_auc": 0.5033679847145309,
       "val_pred_up_rate": 0.8303393213572854,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C0p1_cwnone"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=0.1_cw=none"
     },
     {
-      "run_id": "C10_cwnone",
+      "run_id": "C=10_cw=none",
       "model_name": "logistic_regression",
-      "setup_name": "C10_cwnone",
+      "setup_name": "C=10_cw=none",
       "train_acc": 0.5515802027429935,
       "train_brier": 0.24671459251444255,
       "val_acc": 0.5449101796407185,
@@ -535,12 +527,12 @@
       "val_log_loss": 0.6889981179871946,
       "val_roc_auc": 0.5132938242818744,
       "val_pred_up_rate": 0.7544910179640718,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C10_cwnone"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=10_cw=none"
     },
     {
-      "run_id": "C1_cwnone",
+      "run_id": "C=1_cw=none",
       "model_name": "logistic_regression",
-      "setup_name": "C1_cwnone",
+      "setup_name": "C=1_cw=none",
       "train_acc": 0.5539654144305307,
       "train_brier": 0.2467340943667314,
       "val_acc": 0.5409181636726547,
@@ -549,12 +541,12 @@
       "val_log_loss": 0.6890416018651973,
       "val_roc_auc": 0.5118527154376762,
       "val_pred_up_rate": 0.7704590818363274,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C1_cwnone"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=1_cw=none"
     },
     {
-      "run_id": "n300_d8_leaf50",
+      "run_id": "n=300_d=8_leaf=50",
       "model_name": "random_forest",
-      "setup_name": "n300_d8_leaf50",
+      "setup_name": "n=300_d=8_leaf=50",
       "train_acc": 0.6642814549791294,
       "train_brier": 0.22916888678931172,
       "val_acc": 0.5508982035928144,
@@ -563,12 +555,12 @@
       "val_log_loss": 0.6899549698768482,
       "val_roc_auc": 0.4809579325755368,
       "val_pred_up_rate": 0.9481037924151696,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d8_leaf50"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=8_leaf=50"
     },
     {
-      "run_id": "h48x48x48_drop0p2_lr0p001",
+      "run_id": "h=48x48x48_drop=0.2_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h48x48x48_drop0p2_lr0p001",
+      "setup_name": "h=48x48x48_drop=0.2_lr=0.001",
       "train_acc": 0.5372689326177699,
       "train_brier": 0.2485926577397319,
       "val_acc": 0.562874251497006,
@@ -577,12 +569,12 @@
       "val_log_loss": 0.689940014970922,
       "val_roc_auc": 0.4796463616049743,
       "val_pred_up_rate": 1.0,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x48x48_drop0p2_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x48x48_drop=0.2_lr=0.001"
     },
     {
-      "run_id": "h64x32_drop0p2_lr0p001",
+      "run_id": "h=64x32_drop=0.2_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h64x32_drop0p2_lr0p001",
+      "setup_name": "h=64x32_drop=0.2_lr=0.001",
       "train_acc": 0.5354800238521169,
       "train_brier": 0.24779354289668556,
       "val_acc": 0.5369261477045908,
@@ -591,12 +583,12 @@
       "val_log_loss": 0.6905811769417238,
       "val_roc_auc": 0.47835098286861627,
       "val_pred_up_rate": 0.9101796407185628,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h64x32_drop0p2_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=64x32_drop=0.2_lr=0.001"
     },
     {
-      "run_id": "n300_d8_leaf20",
+      "run_id": "n=300_d=8_leaf=20",
       "model_name": "random_forest",
-      "setup_name": "n300_d8_leaf20",
+      "setup_name": "n=300_d=8_leaf=20",
       "train_acc": 0.7769827072152653,
       "train_brier": 0.21165321401478326,
       "val_acc": 0.5469061876247505,
@@ -605,12 +597,12 @@
       "val_log_loss": 0.6906341260350655,
       "val_roc_auc": 0.48866543605686713,
       "val_pred_up_rate": 0.8642714570858283,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d8_leaf20"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=8_leaf=20"
     },
     {
-      "run_id": "n300_d8_leaf5",
+      "run_id": "n=300_d=8_leaf=5",
       "model_name": "random_forest",
-      "setup_name": "n300_d8_leaf5",
+      "setup_name": "n=300_d=8_leaf=5",
       "train_acc": 0.8861061419200954,
       "train_brier": 0.18742817677729154,
       "val_acc": 0.5389221556886228,
@@ -619,12 +611,12 @@
       "val_log_loss": 0.6907864744112502,
       "val_roc_auc": 0.488454937012209,
       "val_pred_up_rate": 0.8043912175648703,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n300_d8_leaf5"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=300_d=8_leaf=5"
     },
     {
-      "run_id": "h64x32x16_drop0p2_lr0p001",
+      "run_id": "h=64x32x16_drop=0.2_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h64x32x16_drop0p2_lr0p001",
+      "setup_name": "h=64x32x16_drop=0.2_lr=0.001",
       "train_acc": 0.5313059033989267,
       "train_brier": 0.24861670507292602,
       "val_acc": 0.5389221556886228,
@@ -633,12 +625,12 @@
       "val_log_loss": 0.6911702528043583,
       "val_roc_auc": 0.47613264678260303,
       "val_pred_up_rate": 0.8882235528942116,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h64x32x16_drop0p2_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=64x32x16_drop=0.2_lr=0.001"
     },
     {
-      "run_id": "n100_d8_leaf50",
+      "run_id": "n=100_d=8_leaf=50",
       "model_name": "random_forest",
-      "setup_name": "n100_d8_leaf50",
+      "setup_name": "n=100_d=8_leaf=50",
       "train_acc": 0.6612999403697079,
       "train_brier": 0.22895057655039755,
       "val_acc": 0.5369261477045908,
@@ -647,12 +639,12 @@
       "val_log_loss": 0.6913891165664616,
       "val_roc_auc": 0.4710968619450111,
       "val_pred_up_rate": 0.9141716566866267,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d8_leaf50"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=8_leaf=50"
     },
     {
-      "run_id": "n100_d8_leaf5",
+      "run_id": "n=100_d=8_leaf=5",
       "model_name": "random_forest",
-      "setup_name": "n100_d8_leaf5",
+      "setup_name": "n=100_d=8_leaf=5",
       "train_acc": 0.8670244484197973,
       "train_brier": 0.18891885135855088,
       "val_acc": 0.5329341317365269,
@@ -661,12 +653,12 @@
       "val_log_loss": 0.6915107251472662,
       "val_roc_auc": 0.49145050034003696,
       "val_pred_up_rate": 0.8303393213572854,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d8_leaf5"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=8_leaf=5"
     },
     {
-      "run_id": "d5_lr0p01_lam10",
+      "run_id": "d=5_lr=0.01_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d5_lr0p01_lam10",
+      "setup_name": "d=5_lr=0.01_lam=10",
       "train_acc": 0.7340488968395945,
       "train_brier": 0.2181215730286711,
       "val_acc": 0.530938123752495,
@@ -675,12 +667,12 @@
       "val_log_loss": 0.6916023506109319,
       "val_roc_auc": 0.48199423556462323,
       "val_pred_up_rate": 0.8363273453093812,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d5_lr0p01_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=5_lr=0.01_lam=10"
     },
     {
-      "run_id": "d2_lr0p03_lam1",
+      "run_id": "d=2_lr=0.03_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d2_lr0p03_lam1",
+      "setup_name": "d=2_lr=0.03_lam=1",
       "train_acc": 0.6702444841979726,
       "train_brier": 0.22605523771963243,
       "val_acc": 0.5369261477045908,
@@ -689,12 +681,12 @@
       "val_log_loss": 0.6917359358333935,
       "val_roc_auc": 0.47820525276077597,
       "val_pred_up_rate": 0.8143712574850299,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d2_lr0p03_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=2_lr=0.03_lam=1"
     },
     {
-      "run_id": "h64x32_drop0p5_lr0p001",
+      "run_id": "h=64x32_drop=0.5_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h64x32_drop0p5_lr0p001",
+      "setup_name": "h=64x32_drop=0.5_lr=0.001",
       "train_acc": 0.5247465712581991,
       "train_brier": 0.24905230328438072,
       "val_acc": 0.5189620758483033,
@@ -703,12 +695,12 @@
       "val_log_loss": 0.6918462691443826,
       "val_roc_auc": 0.49243822662650993,
       "val_pred_up_rate": 0.6806387225548902,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h64x32_drop0p5_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=64x32_drop=0.5_lr=0.001"
     },
     {
-      "run_id": "h48x48x48_drop0p2_lr0p0003",
+      "run_id": "h=48x48x48_drop=0.2_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h48x48x48_drop0p2_lr0p0003",
+      "setup_name": "h=48x48x48_drop=0.2_lr=0.0003",
       "train_acc": 0.530113297555158,
       "train_brier": 0.24922420544620574,
       "val_acc": 0.5409181636726547,
@@ -717,12 +709,12 @@
       "val_log_loss": 0.692210010758569,
       "val_roc_auc": 0.4892807409566372,
       "val_pred_up_rate": 0.8223552894211577,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x48x48_drop0p2_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x48x48_drop=0.2_lr=0.0003"
     },
     {
-      "run_id": "h64x32x16_drop0p5_lr0p0003",
+      "run_id": "h=64x32x16_drop=0.5_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h64x32x16_drop0p5_lr0p0003",
+      "setup_name": "h=64x32x16_drop=0.5_lr=0.0003",
       "train_acc": 0.5241502683363148,
       "train_brier": 0.2490729480528919,
       "val_acc": 0.5389221556886228,
@@ -731,12 +723,12 @@
       "val_log_loss": 0.692246211302799,
       "val_roc_auc": 0.4722950872761424,
       "val_pred_up_rate": 0.8203592814371258,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h64x32x16_drop0p5_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=64x32x16_drop=0.5_lr=0.0003"
     },
     {
-      "run_id": "h48x48x48_drop0p5_lr0p001",
+      "run_id": "h=48x48x48_drop=0.5_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h48x48x48_drop0p5_lr0p001",
+      "setup_name": "h=48x48x48_drop=0.5_lr=0.001",
       "train_acc": 0.5217650566487776,
       "train_brier": 0.2494079629350989,
       "val_acc": 0.530938123752495,
@@ -745,12 +737,12 @@
       "val_log_loss": 0.6922572342048143,
       "val_roc_auc": 0.5073836587972409,
       "val_pred_up_rate": 0.7285429141716567,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x48x48_drop0p5_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x48x48_drop=0.5_lr=0.001"
     },
     {
-      "run_id": "h64x32_drop0p5_lr0p0003",
+      "run_id": "h=64x32_drop=0.5_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h64x32_drop0p5_lr0p0003",
+      "setup_name": "h=64x32_drop=0.5_lr=0.0003",
       "train_acc": 0.5211687537268933,
       "train_brier": 0.24913242262500432,
       "val_acc": 0.5249500998003992,
@@ -759,12 +751,12 @@
       "val_log_loss": 0.6922831158709265,
       "val_roc_auc": 0.4885197059490269,
       "val_pred_up_rate": 0.6666666666666666,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h64x32_drop0p5_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=64x32_drop=0.5_lr=0.0003"
     },
     {
-      "run_id": "d2_lr0p03_lam10",
+      "run_id": "d=2_lr=0.03_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d2_lr0p03_lam10",
+      "setup_name": "d=2_lr=0.03_lam=10",
       "train_acc": 0.6595110316040549,
       "train_brier": 0.229416672503369,
       "val_acc": 0.5289421157684631,
@@ -773,12 +765,12 @@
       "val_log_loss": 0.6924764562372638,
       "val_roc_auc": 0.4739143106965899,
       "val_pred_up_rate": 0.8223552894211577,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d2_lr0p03_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=2_lr=0.03_lam=10"
     },
     {
-      "run_id": "d5_lr0p01_lam1",
+      "run_id": "d=5_lr=0.01_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d5_lr0p01_lam1",
+      "setup_name": "d=5_lr=0.01_lam=1",
       "train_acc": 0.7495527728085868,
       "train_brier": 0.21319345935487555,
       "val_acc": 0.5289421157684631,
@@ -787,12 +779,12 @@
       "val_log_loss": 0.6929912982495814,
       "val_roc_auc": 0.4838239580297289,
       "val_pred_up_rate": 0.810379241516966,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d5_lr0p01_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=5_lr=0.01_lam=1"
     },
     {
-      "run_id": "n100_d8_leaf20",
+      "run_id": "n=100_d=8_leaf=20",
       "model_name": "random_forest",
-      "setup_name": "n100_d8_leaf20",
+      "setup_name": "n=100_d=8_leaf=20",
       "train_acc": 0.7692307692307693,
       "train_brier": 0.21219453421013473,
       "val_acc": 0.5249500998003992,
@@ -801,12 +793,12 @@
       "val_log_loss": 0.6930752388200088,
       "val_roc_auc": 0.4730561222837527,
       "val_pred_up_rate": 0.846307385229541,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n100_d8_leaf20"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/random_forest/n=100_d=8_leaf=20"
     },
     {
-      "run_id": "h48x48x48_drop0p5_lr0p0003",
+      "run_id": "h=48x48x48_drop=0.5_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h48x48x48_drop0p5_lr0p0003",
+      "setup_name": "h=48x48x48_drop=0.5_lr=0.0003",
       "train_acc": 0.5026833631484794,
       "train_brier": 0.249643616920121,
       "val_acc": 0.4870259481037924,
@@ -815,12 +807,12 @@
       "val_log_loss": 0.6932042083896407,
       "val_roc_auc": 0.49977330872113734,
       "val_pred_up_rate": 0.3812375249500998,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h48x48x48_drop0p5_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=48x48x48_drop=0.5_lr=0.0003"
     },
     {
-      "run_id": "h64x32x16_drop0p2_lr0p0003",
+      "run_id": "h=64x32x16_drop=0.2_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h64x32x16_drop0p2_lr0p0003",
+      "setup_name": "h=64x32x16_drop=0.2_lr=0.0003",
       "train_acc": 0.5211687537268933,
       "train_brier": 0.24927691744554276,
       "val_acc": 0.499001996007984,
@@ -829,12 +821,12 @@
       "val_log_loss": 0.6935587467385895,
       "val_roc_auc": 0.4740438485702257,
       "val_pred_up_rate": 0.5608782435129741,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h64x32x16_drop0p2_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=64x32x16_drop=0.2_lr=0.0003"
     },
     {
-      "run_id": "h64x32_drop0p2_lr0p0003",
+      "run_id": "h=64x32_drop=0.2_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h64x32_drop0p2_lr0p0003",
+      "setup_name": "h=64x32_drop=0.2_lr=0.0003",
       "train_acc": 0.5199761478831246,
       "train_brier": 0.24943035692087712,
       "val_acc": 0.49101796407185627,
@@ -843,12 +835,12 @@
       "val_log_loss": 0.6935619142149643,
       "val_roc_auc": 0.4893131254250462,
       "val_pred_up_rate": 0.4810379241516966,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h64x32_drop0p2_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=64x32_drop=0.2_lr=0.0003"
     },
     {
-      "run_id": "h64x32x16_drop0p5_lr0p001",
+      "run_id": "h=64x32x16_drop=0.5_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h64x32x16_drop0p5_lr0p001",
+      "setup_name": "h=64x32x16_drop=0.5_lr=0.001",
       "train_acc": 0.5217650566487776,
       "train_brier": 0.24944682110564165,
       "val_acc": 0.47904191616766467,
@@ -857,12 +849,12 @@
       "val_log_loss": 0.6937385754092897,
       "val_roc_auc": 0.4680689141487742,
       "val_pred_up_rate": 0.5169660678642715,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h64x32x16_drop0p5_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=64x32x16_drop=0.5_lr=0.001"
     },
     {
-      "run_id": "C0p001_cwbal",
+      "run_id": "C=0.001_cw=bal",
       "model_name": "logistic_regression",
-      "setup_name": "C0p001_cwbal",
+      "setup_name": "C=0.001_cw=bal",
       "train_acc": 0.4991055456171735,
       "train_brier": 0.2496434206893799,
       "val_acc": 0.4550898203592814,
@@ -871,12 +863,12 @@
       "val_log_loss": 0.6939935197563223,
       "val_roc_auc": 0.5015544544836297,
       "val_pred_up_rate": 0.25748502994011974,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C0p001_cwbal"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=0.001_cw=bal"
     },
     {
-      "run_id": "h32_drop0p5_lr0p0003",
+      "run_id": "h=32_drop=0.5_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h32_drop0p5_lr0p0003",
+      "setup_name": "h=32_drop=0.5_lr=0.0003",
       "train_acc": 0.5134168157423972,
       "train_brier": 0.24992956229499727,
       "val_acc": 0.4750499001996008,
@@ -885,12 +877,12 @@
       "val_log_loss": 0.6951203778938183,
       "val_roc_auc": 0.46253117005084365,
       "val_pred_up_rate": 0.6646706586826348,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h32_drop0p5_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=32_drop=0.5_lr=0.0003"
     },
     {
-      "run_id": "h32_drop0p2_lr0p001",
+      "run_id": "h=32_drop=0.2_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h32_drop0p2_lr0p001",
+      "setup_name": "h=32_drop=0.2_lr=0.001",
       "train_acc": 0.5110316040548599,
       "train_brier": 0.25009377638817376,
       "val_acc": 0.4810379241516966,
@@ -899,12 +891,12 @@
       "val_log_loss": 0.6954418297721268,
       "val_roc_auc": 0.4595679911914246,
       "val_pred_up_rate": 0.6746506986027944,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h32_drop0p2_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=32_drop=0.2_lr=0.001"
     },
     {
-      "run_id": "C0p01_cwbal",
+      "run_id": "C=0.01_cw=bal",
       "model_name": "logistic_regression",
-      "setup_name": "C0p01_cwbal",
+      "setup_name": "C=0.01_cw=bal",
       "train_acc": 0.5110316040548599,
       "train_brier": 0.24896789026999572,
       "val_acc": 0.47704590818363274,
@@ -913,12 +905,12 @@
       "val_log_loss": 0.6955058285016781,
       "val_roc_auc": 0.49483467728877234,
       "val_pred_up_rate": 0.2994011976047904,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C0p01_cwbal"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=0.01_cw=bal"
     },
     {
-      "run_id": "h32_drop0p5_lr0p001",
+      "run_id": "h=32_drop=0.5_lr=0.001",
       "model_name": "mlp",
-      "setup_name": "h32_drop0p5_lr0p001",
+      "setup_name": "h=32_drop=0.5_lr=0.001",
       "train_acc": 0.5146094215861657,
       "train_brier": 0.2508048699531573,
       "val_acc": 0.47904191616766467,
@@ -927,12 +919,12 @@
       "val_log_loss": 0.6965982848253035,
       "val_roc_auc": 0.4696395608666084,
       "val_pred_up_rate": 0.5369261477045908,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h32_drop0p5_lr0p001"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=32_drop=0.5_lr=0.001"
     },
     {
-      "run_id": "h32_drop0p2_lr0p0003",
+      "run_id": "h=32_drop=0.2_lr=0.0003",
       "model_name": "mlp",
-      "setup_name": "h32_drop0p2_lr0p0003",
+      "setup_name": "h=32_drop=0.2_lr=0.0003",
       "train_acc": 0.516994633273703,
       "train_brier": 0.250582014307955,
       "val_acc": 0.47105788423153694,
@@ -941,12 +933,12 @@
       "val_log_loss": 0.6968062478432251,
       "val_roc_auc": 0.46429612357913147,
       "val_pred_up_rate": 0.5449101796407185,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h32_drop0p2_lr0p0003"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/mlp/h=32_drop=0.2_lr=0.0003"
     },
     {
-      "run_id": "d3_lr0p03_lam10",
+      "run_id": "d=3_lr=0.03_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d3_lr0p03_lam10",
+      "setup_name": "d=3_lr=0.03_lam=10",
       "train_acc": 0.7262969588550984,
       "train_brier": 0.21225977591306988,
       "val_acc": 0.5149700598802395,
@@ -955,12 +947,12 @@
       "val_log_loss": 0.6969564314094444,
       "val_roc_auc": 0.4756792642248777,
       "val_pred_up_rate": 0.7405189620758483,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d3_lr0p03_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=3_lr=0.03_lam=10"
     },
     {
-      "run_id": "C0p1_cwbal",
+      "run_id": "C=0.1_cw=bal",
       "model_name": "logistic_regression",
-      "setup_name": "C0p1_cwbal",
+      "setup_name": "C=0.1_cw=bal",
       "train_acc": 0.5247465712581991,
       "train_brier": 0.24830701469973737,
       "val_acc": 0.4870259481037924,
@@ -969,12 +961,12 @@
       "val_log_loss": 0.6970946270457221,
       "val_roc_auc": 0.5039994818485054,
       "val_pred_up_rate": 0.32934131736526945,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C0p1_cwbal"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=0.1_cw=bal"
     },
     {
-      "run_id": "C1_cwbal",
+      "run_id": "C=1_cw=bal",
       "model_name": "logistic_regression",
-      "setup_name": "C1_cwbal",
+      "setup_name": "C=1_cw=bal",
       "train_acc": 0.5271317829457365,
       "train_brier": 0.24810424960958705,
       "val_acc": 0.4810379241516966,
@@ -983,12 +975,12 @@
       "val_log_loss": 0.6974763934999901,
       "val_roc_auc": 0.512532789274264,
       "val_pred_up_rate": 0.35129740518962077,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C1_cwbal"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=1_cw=bal"
     },
     {
-      "run_id": "C10_cwbal",
+      "run_id": "C=10_cw=bal",
       "model_name": "logistic_regression",
-      "setup_name": "C10_cwbal",
+      "setup_name": "C=10_cw=bal",
       "train_acc": 0.5241502683363148,
       "train_brier": 0.248084648030491,
       "val_acc": 0.4750499001996008,
@@ -997,12 +989,12 @@
       "val_log_loss": 0.697511632990751,
       "val_roc_auc": 0.5139900903526669,
       "val_pred_up_rate": 0.34930139720558884,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C10_cwbal"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/logistic_regression/C=10_cw=bal"
     },
     {
-      "run_id": "d3_lr0p03_lam1",
+      "run_id": "d=3_lr=0.03_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d3_lr0p03_lam1",
+      "setup_name": "d=3_lr=0.03_lam=1",
       "train_acc": 0.7453786523553966,
       "train_brier": 0.2066640625003527,
       "val_acc": 0.5049900199600799,
@@ -1011,12 +1003,12 @@
       "val_log_loss": 0.700596142691596,
       "val_roc_auc": 0.4635188963373167,
       "val_pred_up_rate": 0.7145708582834331,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d3_lr0p03_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=3_lr=0.03_lam=1"
     },
     {
-      "run_id": "d5_lr0p03_lam10",
+      "run_id": "d=5_lr=0.03_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d5_lr0p03_lam10",
+      "setup_name": "d=5_lr=0.03_lam=10",
       "train_acc": 0.8360166964818128,
       "train_brier": 0.1804907155352341,
       "val_acc": 0.5169660678642715,
@@ -1025,12 +1017,12 @@
       "val_log_loss": 0.7047552261582184,
       "val_roc_auc": 0.48327342206677676,
       "val_pred_up_rate": 0.6706586826347305,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d5_lr0p03_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=5_lr=0.03_lam=10"
     },
     {
-      "run_id": "d2_lr0p1_lam10",
+      "run_id": "d=2_lr=0.1_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d2_lr0p1_lam10",
+      "setup_name": "d=2_lr=0.1_lam=10",
       "train_acc": 0.7400119260584377,
       "train_brier": 0.2016506593836943,
       "val_acc": 0.49700598802395207,
@@ -1039,12 +1031,12 @@
       "val_log_loss": 0.7095443471392194,
       "val_roc_auc": 0.4674536092490042,
       "val_pred_up_rate": 0.6786427145708582,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d2_lr0p1_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=2_lr=0.1_lam=10"
     },
     {
-      "run_id": "d5_lr0p03_lam1",
+      "run_id": "d=5_lr=0.03_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d5_lr0p03_lam1",
+      "setup_name": "d=5_lr=0.03_lam=1",
       "train_acc": 0.8479427549194991,
       "train_brier": 0.1715442615422277,
       "val_acc": 0.5089820359281437,
@@ -1053,12 +1045,12 @@
       "val_log_loss": 0.7105111537632223,
       "val_roc_auc": 0.47433530878590635,
       "val_pred_up_rate": 0.6506986027944112,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d5_lr0p03_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=5_lr=0.03_lam=1"
     },
     {
-      "run_id": "d2_lr0p1_lam1",
+      "run_id": "d=2_lr=0.1_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d2_lr0p1_lam1",
+      "setup_name": "d=2_lr=0.1_lam=1",
       "train_acc": 0.7543231961836613,
       "train_brier": 0.1940901660552466,
       "val_acc": 0.49500998003992014,
@@ -1067,12 +1059,12 @@
       "val_log_loss": 0.7129159459585178,
       "val_roc_auc": 0.4798730528838369,
       "val_pred_up_rate": 0.6207584830339321,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d2_lr0p1_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=2_lr=0.1_lam=1"
     },
     {
-      "run_id": "d3_lr0p1_lam10",
+      "run_id": "d=3_lr=0.1_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d3_lr0p1_lam10",
+      "setup_name": "d=3_lr=0.1_lam=10",
       "train_acc": 0.8294573643410853,
       "train_brier": 0.16530478054539582,
       "val_acc": 0.48502994011976047,
@@ -1081,12 +1073,12 @@
       "val_log_loss": 0.7311009187268575,
       "val_roc_auc": 0.46784222286991156,
       "val_pred_up_rate": 0.5948103792415169,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d3_lr0p1_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=3_lr=0.1_lam=10"
     },
     {
-      "run_id": "d3_lr0p1_lam1",
+      "run_id": "d=3_lr=0.1_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d3_lr0p1_lam1",
+      "setup_name": "d=3_lr=0.1_lam=1",
       "train_acc": 0.836612999403697,
       "train_brier": 0.15498787025873462,
       "val_acc": 0.4870259481037924,
@@ -1095,12 +1087,12 @@
       "val_log_loss": 0.7464113405747206,
       "val_roc_auc": 0.4649923896499239,
       "val_pred_up_rate": 0.5848303393213573,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d3_lr0p1_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=3_lr=0.1_lam=1"
     },
     {
-      "run_id": "d5_lr0p1_lam10",
+      "run_id": "d=5_lr=0.1_lam=10",
       "model_name": "xgboost",
-      "setup_name": "d5_lr0p1_lam10",
+      "setup_name": "d=5_lr=0.1_lam=10",
       "train_acc": 0.939773404889684,
       "train_brier": 0.11103515665446081,
       "val_acc": 0.48303393213572854,
@@ -1109,12 +1101,12 @@
       "val_log_loss": 0.7595476796858284,
       "val_roc_auc": 0.4772984876453253,
       "val_pred_up_rate": 0.5728542914171657,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d5_lr0p1_lam10"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=5_lr=0.1_lam=10"
     },
     {
-      "run_id": "d5_lr0p1_lam1",
+      "run_id": "d=5_lr=0.1_lam=1",
       "model_name": "xgboost",
-      "setup_name": "d5_lr0p1_lam1",
+      "setup_name": "d=5_lr=0.1_lam=1",
       "train_acc": 0.9469290399522957,
       "train_brier": 0.09754292019070107,
       "val_acc": 0.4930139720558882,
@@ -1123,7 +1115,7 @@
       "val_log_loss": 0.7753691591155606,
       "val_roc_auc": 0.4842935328216587,
       "val_pred_up_rate": 0.5668662674650699,
-      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d5_lr0p1_lam1"
+      "run_dir": "/Users/yangxu/Documents/projects/final-project-ml/src/runs/xgboost/d=5_lr=0.1_lam=1"
     }
   ]
 }

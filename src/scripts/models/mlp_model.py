@@ -46,6 +46,7 @@ class PyTorchMLPClassifier:
         batch_size: int = 64,
         epochs: int = 50,
         patience: int = 10,
+        val_frac: float = 0.15,
         seed: int = 42,
     ) -> None:
         self.input_dim = int(input_dim)
@@ -56,6 +57,7 @@ class PyTorchMLPClassifier:
         self.batch_size = int(batch_size)
         self.epochs = int(epochs)
         self.patience = int(patience)
+        self.val_frac = float(val_frac)
         self.seed = int(seed)
 
         torch.manual_seed(self.seed)
@@ -73,6 +75,7 @@ class PyTorchMLPClassifier:
             "batch_size": self.batch_size,
             "epochs": self.epochs,
             "patience": self.patience,
+            "val_frac": self.val_frac,
             "seed": self.seed,
             "best_epoch": self.best_epoch,
         }
@@ -84,8 +87,14 @@ class PyTorchMLPClassifier:
         X_val: np.ndarray | None = None,
         y_val: np.ndarray | None = None,
     ) -> "PyTorchMLPClassifier":
+        if X_val is None and y_val is None and 0.0 < self.val_frac < 0.5:
+            cut = int(len(X_train) * (1.0 - self.val_frac))
+            X_train, X_val = X_train[:cut], X_train[cut:]
+            y_train, y_val = y_train[:cut], y_train[cut:]
+
         torch.manual_seed(self.seed)
-        self.model = TabularMLP(X_train.shape[1], self.hidden_dims, self.dropout)
+        self.input_dim = int(X_train.shape[1])
+        self.model = TabularMLP(self.input_dim, self.hidden_dims, self.dropout)
 
         ds = TensorDataset(
             torch.tensor(X_train, dtype=torch.float32),
@@ -141,9 +150,6 @@ class PyTorchMLPClassifier:
             logits = self.model(torch.tensor(X, dtype=torch.float32))
             return torch.sigmoid(logits).numpy().astype(np.float64)
 
-    def predict(self, X: np.ndarray, threshold: float = 0.5) -> np.ndarray:
-        return (self.predict_proba(X) >= threshold).astype(np.int64)
-
     def save(self, run_dir: Path | str) -> Path:
         out_dir = Path(run_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -168,6 +174,7 @@ class PyTorchMLPClassifier:
             batch_size=cfg["batch_size"],
             epochs=cfg["epochs"],
             patience=cfg["patience"],
+            val_frac=cfg.get("val_frac", 0.15),
             seed=cfg.get("seed", 42),
         )
         inst.model.load_state_dict(torch.load(in_dir / "model.pt", map_location="cpu", weights_only=True))

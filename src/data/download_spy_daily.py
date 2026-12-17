@@ -1,8 +1,7 @@
-"""Download raw daily SPY and ^VIX data from Yahoo Finance via yfinance."""
+"""Download raw daily SPY and ^VIX data from Yahoo Finance into data/raw/."""
 
 from __future__ import annotations
 
-import argparse
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
@@ -12,17 +11,13 @@ from typing import Any
 import pandas as pd
 import yfinance as yf
 
-DEFAULT_TICKER = "SPY"
-DEFAULT_START_DATE = "2016-01-01"
-DEFAULT_OUTPUT_PATH = Path("data/raw/spy_daily_raw.csv")
-DEFAULT_VIX_TICKER = "^VIX"
-DEFAULT_VIX_OUTPUT_PATH = Path("data/raw/vix_daily_raw.csv")
+RAW_DIR = Path("data/raw")
+START_DATE = "2016-01-01"
+TARGETS = (
+    ("SPY", RAW_DIR / "spy_daily_raw.csv"),
+    ("^VIX", RAW_DIR / "vix_daily_raw.csv"),
+)
 REQUIRED_OHLCV_COLUMNS = ("Open", "High", "Low", "Close", "Volume")
-
-
-def compute_exclusive_end(inclusive_end: date) -> str:
-    """Convert an inclusive end date to yfinance's exclusive end date string."""
-    return (inclusive_end + timedelta(days=1)).isoformat()
 
 
 def normalize_raw_dataframe(df: pd.DataFrame) -> pd.DataFrame:
@@ -41,8 +36,7 @@ def normalize_raw_dataframe(df: pd.DataFrame) -> pd.DataFrame:
         raise ValueError(f"Expected 'Date' column in downloaded data, got {list(cleaned.columns)}")
 
     cleaned["Date"] = pd.to_datetime(cleaned["Date"]).dt.strftime("%Y-%m-%d")
-    cleaned = cleaned.sort_values("Date", kind="mergesort").reset_index(drop=True)
-    return cleaned
+    return cleaned.sort_values("Date", kind="mergesort").reset_index(drop=True)
 
 
 def validate_raw_ohlcv(df: pd.DataFrame) -> dict[str, Any]:
@@ -50,21 +44,18 @@ def validate_raw_ohlcv(df: pd.DataFrame) -> dict[str, Any]:
     missing_cols = [col for col in REQUIRED_OHLCV_COLUMNS if col not in df.columns]
     if missing_cols:
         raise ValueError(f"Missing required OHLCV columns: {missing_cols}")
-
     if df.empty:
         raise ValueError("OHLCV DataFrame is empty.")
     if not df["Date"].is_monotonic_increasing:
         raise ValueError("Dates are not sorted in ascending order.")
     if df["Date"].duplicated().any():
-        dup_count = int(df["Date"].duplicated().sum())
-        raise ValueError(f"Found {dup_count} duplicate dates in raw data.")
+        raise ValueError(f"Found {int(df['Date'].duplicated().sum())} duplicate dates in raw data.")
 
     null_counts = {col: int(df[col].isna().sum()) for col in REQUIRED_OHLCV_COLUMNS}
     if any(count > 0 for count in null_counts.values()):
         raise ValueError(f"Found null values in OHLCV columns: {null_counts}")
 
-    price_cols = ["Open", "High", "Low", "Close"]
-    if (df[price_cols] <= 0).any().any():
+    if (df[["Open", "High", "Low", "Close"]] <= 0).any().any():
         raise ValueError("Found non-positive prices in OHLCV data.")
     if (df["Volume"] < 0).any():
         raise ValueError("Found negative volume in OHLCV data.")
@@ -97,19 +88,21 @@ def compute_sha256(file_path: Path) -> str:
     return digest.hexdigest()
 
 
-def download_spy_raw(
-    start_date: str = DEFAULT_START_DATE,
-    inclusive_end_date: date | None = None,
-    output_path: Path = DEFAULT_OUTPUT_PATH,
-    ticker: str = DEFAULT_TICKER,
-) -> tuple[Path, Path, dict[str, Any]]:
-    """Download daily raw OHLCV + corporate actions for SPY and save as CSV + metadata."""
-    end_inclusive = inclusive_end_date or date.today()
-    end_exclusive = compute_exclusive_end(end_inclusive)
+def clear_existing_raw() -> None:
+    """Remove previously downloaded raw CSV and metadata files if they exist."""
+    for _, csv_path in TARGETS:
+        for path in (csv_path, csv_path.with_suffix(".metadata.json")):
+            if path.exists():
+                path.unlink()
+                print(f"Removed existing file: {path}")
 
+
+def download_ticker(ticker: str, output_path: Path, end_date: date) -> dict[str, Any]:
+    """Download one ticker's daily OHLCV + corporate actions and save CSV + metadata."""
+    end_exclusive = (end_date + timedelta(days=1)).isoformat()
     yf_params: dict[str, Any] = {
         "tickers": ticker,
-        "start": start_date,
+        "start": START_DATE,
         "end": end_exclusive,
         "interval": "1d",
         "auto_adjust": False,
@@ -122,7 +115,6 @@ def download_spy_raw(
     cleaned_df = normalize_raw_dataframe(raw_df)
     summary = validate_raw_ohlcv(cleaned_df)
 
-    output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     cleaned_df.to_csv(output_path, index=False)
 
@@ -130,8 +122,8 @@ def download_spy_raw(
     metadata: dict[str, Any] = {
         "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
         "ticker": ticker,
-        "start_date_inclusive": start_date,
-        "end_date_inclusive_requested": end_inclusive.isoformat(),
+        "start_date_inclusive": START_DATE,
+        "end_date_inclusive_requested": end_date.isoformat(),
         "end_date_exclusive_yfinance": end_exclusive,
         "yfinance_params": yf_params,
         "package_versions": {
@@ -143,100 +135,23 @@ def download_spy_raw(
         **summary,
     }
     metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-    return output_path, metadata_path, metadata
+    return metadata
 
 
-def download_vix_raw(
-    start_date: str = DEFAULT_START_DATE,
-    inclusive_end_date: date | None = None,
-    output_path: Path = DEFAULT_VIX_OUTPUT_PATH,
-    ticker: str = DEFAULT_VIX_TICKER,
-) -> tuple[Path, Path, dict[str, Any]]:
-    """Download daily raw ^VIX OHLCV data and save as CSV + metadata under data/raw/."""
-    return download_spy_raw(
-        start_date=start_date,
-        inclusive_end_date=inclusive_end_date,
-        output_path=output_path,
-        ticker=ticker,
-    )
-
-
-def parse_args() -> argparse.Namespace:
-    """Parse command-line arguments for SPY and ^VIX raw data download."""
-    parser = argparse.ArgumentParser(
-        description="Download raw daily SPY (and optionally ^VIX) data from Yahoo Finance into CSV."
-    )
-    parser.add_argument(
-        "--ticker",
-        default=DEFAULT_TICKER,
-        help=f"Ticker symbol to download (default: {DEFAULT_TICKER}).",
-    )
-    parser.add_argument(
-        "--start",
-        default=DEFAULT_START_DATE,
-        help=f"Inclusive start date in YYYY-MM-DD format (default: {DEFAULT_START_DATE}).",
-    )
-    parser.add_argument(
-        "--end",
-        default=None,
-        help="Inclusive end date in YYYY-MM-DD format (default: today).",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=DEFAULT_OUTPUT_PATH,
-        help=f"Output CSV path (default: {DEFAULT_OUTPUT_PATH}).",
-    )
-    parser.add_argument(
-        "--vix-only",
-        action="store_true",
-        help=f"Download only {DEFAULT_VIX_TICKER} into {DEFAULT_VIX_OUTPUT_PATH}.",
-    )
-    parser.add_argument(
-        "--with-vix",
-        action="store_true",
-        help=f"Also download {DEFAULT_VIX_TICKER} into --vix-output.",
-    )
-    parser.add_argument(
-        "--vix-output",
-        type=Path,
-        default=DEFAULT_VIX_OUTPUT_PATH,
-        help=f"Output CSV path for ^VIX (default: {DEFAULT_VIX_OUTPUT_PATH}).",
-    )
-    return parser.parse_args()
+def download_all() -> None:
+    """Download fresh raw CSVs and metadata for SPY and ^VIX."""
+    today = date.today()
+    for ticker, csv_path in TARGETS:
+        meta = download_ticker(ticker, csv_path, end_date=today)
+        print(
+            f"Saved {ticker}: {csv_path} "
+            f"({meta['row_count']} rows, {meta['first_date']} -> {meta['last_date']})"
+        )
 
 
 def main() -> None:
-    """CLI entry point."""
-    args = parse_args()
-    inclusive_end = date.fromisoformat(args.end) if args.end else date.today()
-
-    if not args.vix_only:
-        csv_path, meta_path, metadata = download_spy_raw(
-            start_date=args.start,
-            inclusive_end_date=inclusive_end,
-            output_path=args.output,
-            ticker=args.ticker,
-        )
-        print(f"Saved raw CSV: {csv_path}")
-        print(f"Saved metadata: {meta_path}")
-        print(
-            f"Rows: {metadata['row_count']} | Range: {metadata['first_date']} -> {metadata['last_date']} | "
-            f"SHA256: {metadata['csv_sha256'][:12]}..."
-        )
-
-    if args.vix_only or args.with_vix:
-        vix_csv, vix_meta_path, vix_meta = download_vix_raw(
-            start_date=args.start,
-            inclusive_end_date=inclusive_end,
-            output_path=args.vix_output,
-        )
-        print(f"Saved VIX raw CSV: {vix_csv}")
-        print(f"Saved VIX metadata: {vix_meta_path}")
-        print(
-            f"Rows: {vix_meta['row_count']} | Range: {vix_meta['first_date']} -> {vix_meta['last_date']} | "
-            f"SHA256: {vix_meta['csv_sha256'][:12]}..."
-        )
+    clear_existing_raw()
+    download_all()
 
 
 if __name__ == "__main__":

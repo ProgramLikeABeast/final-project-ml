@@ -11,7 +11,6 @@ Architecture:
 from __future__ import annotations
 
 from pathlib import Path
-import re
 from typing import Any, Sequence
 
 import matplotlib
@@ -34,22 +33,6 @@ MODEL_COLORS: dict[str, str] = {
     "xgboost": "#ff7f0e",
     "mlp": "#d62728",
 }
-
-_LABEL_TOKEN_RE = re.compile(r"^(drop|leaf|lam|lr|cw|wd|C|n|d|h)(.+)$")
-
-
-def format_setup_label(setup_name: str) -> str:
-    """Convert directory-safe setup names (e.g. d2_lr0p01_lam10) into clean chart labels."""
-    parts: list[str] = []
-    for token in setup_name.split("_"):
-        m = _LABEL_TOKEN_RE.match(token)
-        if not m:
-            parts.append(re.sub(r"(?<=\d)p(?=\d)", ".", token))
-            continue
-        key, raw_val = m.group(1), m.group(2)
-        val = re.sub(r"(?<=\d)p(?=\d)", ".", raw_val)
-        parts.append(f"{key}={val}")
-    return ", ".join(parts)
 
 
 def _draw_metric_bars(
@@ -180,7 +163,7 @@ def plot_model_validation(
     out_path = out_dir / f"validation_{model_name}.png"
 
     ordered = model_df.sort_values("val_brier", ascending=True).reset_index(drop=True)
-    labels = [format_setup_label(s) for s in ordered["setup_name"].tolist()]
+    labels = [s.replace("_", ", ") for s in ordered["setup_name"].tolist()]
     colors = [MODEL_COLORS.get(model_name, "#1f77b4")] * len(labels)
     display_name = MODEL_DISPLAY_NAMES.get(model_name, model_name)
 
@@ -254,7 +237,7 @@ def plot_test_results(
         seed_df = test_df[test_df["seed"] == seed].set_index("model_name")
         ordered_models = [m for m in model_order if m in seed_df.index]
         labels = [
-            f"{MODEL_DISPLAY_NAMES.get(m, m)}\n({format_setup_label(str(seed_df.loc[m, 'setup_name']))})"
+            f"{MODEL_DISPLAY_NAMES.get(m, m)}\n({str(seed_df.loc[m, 'setup_name']).replace('_', ', ')})"
             for m in ordered_models
         ]
         acc_vals = [float(seed_df.loc[m, "test_acc"]) for m in ordered_models]

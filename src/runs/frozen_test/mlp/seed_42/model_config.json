@@ -12,6 +12,7 @@
   "batch_size": 64,
   "epochs": 60,
   "patience": 10,
+  "val_frac": 0.15,
   "seed": 42,
   "best_epoch": 30
 }

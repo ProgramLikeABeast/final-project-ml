@@ -4,6 +4,43 @@ CS 6140: Machine Learning Final Project (Northeastern University) — Yang Xu.
 
 Supervised binary classification of the next-day open-to-close direction of SPY, $y_t = \mathbb{I}(C_{t+1} > O_{t+1})$, over `2016–2026` using daily SPY OHLCV and Cboe `^VIX` data inside a causal 84-day lookback window. Four model families (**Logistic Regression**, **Random Forest**, **XGBoost**, and a **PyTorch MLP**) are tuned across 70 hyperparameter setups on `2023–2024` validation and evaluated across 5 random seeds (`42–46`) on a frozen `2025–2026` test split against four baselines.
 
+## Architecture
+
+```mermaid
+flowchart BT
+    subgraph DATA["Data"]
+        direction LR
+        YF["Yahoo Finance API"] --> RAW["Raw Data\n(data/raw)"]
+        RAW --> CLEAN["Cleaned Splits\n(data/processed)"]
+    end
+
+    ENV["TradingEnvironment\n(trading_env.py)"]
+    FEAT["Features & Scaler\n(features.py)"]
+
+    subgraph MODELS["4 Classifiers"]
+        direction LR
+        LR["Logistic Regression"]
+        RF["Random Forest"]
+        XGB["XGBoost"]
+        MLP["PyTorch MLP"]
+    end
+
+    subgraph PIPELINE["Experiment Pipeline (main.py)"]
+        direction LR
+        TRAIN["Train\n(train.py)"] --> VAL["Validation\n(validation.py)"]
+        VAL -->|"best setup"| TEST["Frozen Test\n(test.py)"]
+    end
+
+    OUT["Results & Figures\n(src/runs & src/figures)"]
+
+    CLEAN --> ENV
+    ENV --> FEAT
+    FEAT --> PIPELINE
+    MODELS --> TRAIN
+    VAL --> OUT
+    TEST --> OUT
+```
+
 ## Dataset & Protocol
 
 - **Data:** Daily unadjusted `SPY` and `^VIX` from Yahoo Finance (`2016-01-04` to `2026-12-15`).
@@ -38,7 +75,7 @@ Best validation setup per model (selected by lowest validation Brier score) eval
 ├── src/
 │   ├── configs/              # experiment.yaml (data & 70-setup grids)
 │   ├── data/                 # Download and chronological split scripts
-│   ├── scripts/              # trading_env, features, metrics, models/, train, validation, test, plotting
+│   ├── scripts/              # main, trading_env, features, metrics, file_env, models/, train, validation, test, plotting
 │   ├── figures/              # validation_<model>.png and 5-seed test.png
 │   └── runs/                 # Saved checkpoints, scalers, predictions, and JSON/CSV summaries
 └── requirements.txt
@@ -52,12 +89,15 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # 1. Download and split data (already included under data/)
-python src/data/download_spy_daily.py --with-vix
-python src/data/split_by_year.py --with-vix
+python src/data/download_spy_daily.py
+python src/data/split_by_year.py
 
-# 2. Run baselines, 70-setup training, validation, and 5-seed frozen test
+# 2. Run the full pipeline (baselines -> 70-setup training -> validation -> 5-seed frozen test)
+python src/scripts/main.py
+
+# Or run each stage individually:
 python src/scripts/run_baselines.py
-python src/scripts/train.py --all-setups
+python src/scripts/train.py
 python src/scripts/validation.py
 python src/scripts/test.py
 ```

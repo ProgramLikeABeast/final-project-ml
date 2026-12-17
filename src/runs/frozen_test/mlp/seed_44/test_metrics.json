@@ -1,7 +1,7 @@
 {
-  "evaluated_at_utc": "2026-12-16T23:41:05.876281+00:00",
+  "evaluated_at_utc": "2026-12-17T05:48:47.726821+00:00",
   "model_name": "mlp",
-  "setup_name": "h48x32x16_drop0p2_lr0p0003",
+  "setup_name": "h=48x32x16_drop=0.2_lr=0.0003",
   "seed": 44,
   "source": "retrained_on_train_split",
   "hyperparams": {
@@ -18,21 +18,9 @@
     "batch_size": 64,
     "epochs": 60,
     "patience": 10,
+    "val_frac": 0.15,
     "seed": 44,
     "best_epoch": 1
-  },
-  "test_split_summary": {
-    "split": "test",
-    "num_samples": 489,
-    "num_features": 22,
-    "first_date": "2025-01-02",
-    "last_date": "2026-12-14",
-    "class_1_up": 254,
-    "class_0_down_or_flat": 235,
-    "up_rate": 0.5194274028629857,
-    "warmup_mode": "drop",
-    "num_warmup_dropped": 0,
-    "num_boundary_dropped": 1
   },
   "test_metrics": {
     "overall": {

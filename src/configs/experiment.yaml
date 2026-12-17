@@ -1,68 +1,31 @@
-# Experiment configuration for CS 6140 SPY Next-Day Direction Classification
+# Experiment hyperparameters & settings for CS 6140 SPY Next-Day Direction Classification.
+# Canonical file paths are hardcoded in `src/scripts/file_env.py`.
+# Run sequentially: run_baselines.py -> train.py -> validation.py -> test.py
 
 data:
-  processed_dir: data/processed
-  raw_spy_csv: data/raw/spy_daily_raw.csv
-  raw_vix_csv: data/raw/vix_daily_raw.csv
-  raw_spy_metadata: data/raw/spy_daily_raw.metadata.json
   lookback: 84
-  # Label definition:
-  # - "open_to_close": y_t = 1(Close_{t+1} > Open_{t+1})  [Proposal Eq. 1]
-  # - "close_to_close": y_t = 1(Close_{t+1} > Close_t)
   label_mode: open_to_close
-  # Warm-up handling for the first `lookback` days where env returns < 85 rows:
-  # - "drop": strict lookback values (NaN where insufficient history) and drop warm-up rows in preprocessing
-  # - "expanding": adaptive warm-up values from available prefix rows (all finite, 22-D)
   warmup_mode: drop
   clip_value: 10.0
 
 training:
   seed: 42
-  output_root: src/runs
-  # Internal chronological tail of train split used only for MLP early stopping (keeps val/test untouched)
-  mlp_internal_val_frac: 0.15
   models:
     - logistic_regression
     - random_forest
     - xgboost
     - mlp
 
-# Default single-run hyperparameters
-models:
-  logistic_regression:
-    C: 0.1
-    max_iter: 1000
-    class_weight: null
+validation:
+  select_metric: val_brier
 
-  random_forest:
-    n_estimators: 300
-    max_depth: 4
-    min_samples_leaf: 20
-    max_features: sqrt
-    class_weight: null
+test:
+  seeds: [42, 43, 44, 45, 46]
 
-  xgboost:
-    n_estimators: 200
-    max_depth: 2
-    learning_rate: 0.01
-    subsample: 0.8
-    colsample_bytree: 0.8
-    min_child_weight: 10
-    reg_lambda: 10.0
-    reg_alpha: 0.0
-
-  mlp:
-    hidden_dims: [64, 32]
-    dropout: 0.3
-    lr: 0.001
-    weight_decay: 0.01
-    batch_size: 64
-    epochs: 60
-    patience: 10
-
-# Cartesian-product hyperparameter grids expanded automatically by `train.py --all-setups`
+# Cartesian-product hyperparameter grids expanded by `train.py`.
+# Move any parameter between `fixed` and `grid` (including MLP `val_frac` cut) to change the search space.
 hyperparameter_grids:
-  # 5 x 2 = 10 variants
+  # 5 x 2 = 10 setups
   logistic_regression:
     fixed:
       max_iter: 1000
@@ -70,7 +33,7 @@ hyperparameter_grids:
       C: [0.001, 0.01, 0.1, 1.0, 10.0]
       class_weight: [null, balanced]
 
-  # 2 x 3 x 3 = 18 variants (all 3 hyperparams from proposal: n_estimators, max_depth, min_samples_leaf)
+  # 2 x 3 x 3 = 18 setups
   random_forest:
     fixed:
       max_features: sqrt
@@ -79,7 +42,7 @@ hyperparameter_grids:
       max_depth: [2, 4, 8]
       min_samples_leaf: [5, 20, 50]
 
-  # 3 x 3 x 2 = 18 variants
+  # 3 x 3 x 2 = 18 setups
   xgboost:
     fixed:
       n_estimators: 200
@@ -91,13 +54,14 @@ hyperparameter_grids:
       learning_rate: [0.01, 0.03, 0.1]
       reg_lambda: [1.0, 10.0]
 
-  # 6 x 2 x 2 = 24 variants (1-layer, 2-layer, and 3-layer architectures)
+  # 6 x 2 x 2 = 24 setups (1-layer, 2-layer, and 3-layer architectures)
   mlp:
     fixed:
       weight_decay: 0.01
       batch_size: 64
       epochs: 60
       patience: 10
+      val_frac: 0.15
     grid:
       hidden_dims: [[32], [64, 32], [128, 64], [48, 32, 16], [64, 32, 16], [48, 48, 48]]
       dropout: [0.2, 0.5]

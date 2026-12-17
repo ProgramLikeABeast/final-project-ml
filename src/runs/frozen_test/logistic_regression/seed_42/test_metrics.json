@@ -1,28 +1,15 @@
 {
-  "evaluated_at_utc": "2026-12-16T23:41:04.115426+00:00",
+  "evaluated_at_utc": "2026-12-17T05:48:46.697289+00:00",
   "model_name": "logistic_regression",
-  "setup_name": "C0p001_cwnone",
+  "setup_name": "C=0.001_cw=none",
   "seed": 42,
-  "source": "reloaded:logistic_regression/C0p001_cwnone",
+  "source": "reloaded:logistic_regression/C=0.001_cw=none",
   "hyperparams": {
     "model_name": "logistic_regression",
     "C": 0.001,
     "max_iter": 1000,
     "class_weight": null,
     "seed": 42
-  },
-  "test_split_summary": {
-    "split": "test",
-    "num_samples": 489,
-    "num_features": 22,
-    "first_date": "2025-01-02",
-    "last_date": "2026-12-14",
-    "class_1_up": 254,
-    "class_0_down_or_flat": 235,
-    "up_rate": 0.5194274028629857,
-    "warmup_mode": "drop",
-    "num_warmup_dropped": 0,
-    "num_boundary_dropped": 1
   },
   "test_metrics": {
     "overall": {

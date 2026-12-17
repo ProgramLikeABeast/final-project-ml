@@ -1,62 +1,46 @@
-"""Run deterministic and reference classification baselines across splits (train / val / test).
-
-Mirrors the structure of `final-project/src/scripts/run_baselines.py` while implementing
-the classification baselines specified in the CS 6140 proposal:
-- always_up:          predicts SPY closes above open every day (p_t = 1.0, y_hat = 1)
-- train_base_rate:    predicts constant training up-rate probability (climatology Brier benchmark)
-- previous_direction: uses day t's own direction as prediction for day t+1
-- random_guess:       equal-probability random up/down reference (p_t = 0.5, seeded Bernoulli draw)
-"""
+"""Run deterministic and reference classification baselines across splits (train / val / test)."""
 
 from __future__ import annotations
 
-import argparse
 from datetime import datetime, timezone
-import json
 from pathlib import Path
 import sys
 from typing import Any
 
 import numpy as np
-import yaml
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-SRC_DIR = SCRIPT_DIR.parent
-PROJECT_ROOT = SRC_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from features import NUM_FEATURES, SplitDataset, prepare_all_splits
-from metrics import compute_classification_metrics, compute_yearly_metrics, save_json, save_predictions_csv
+from features import NUM_FEATURES, SplitDataset, build_split_dataset
+from file_env import (
+    RAW_SPY_METADATA,
+    RUNS_DIR,
+    baseline_dir,
+    clear_baseline_outputs,
+    ensure_dir,
+    load_json,
+    load_yaml,
+    save_json,
+    save_predictions_csv,
+)
+from metrics import compute_classification_metrics, compute_yearly_metrics
 from trading_env import TradingEnvironment
 
-
-def _resolve_path(path_like: Path | str) -> Path:
-    p = Path(path_like)
-    return p if p.is_absolute() else (PROJECT_ROOT / p)
+SPLITS: tuple[str, ...] = ("train", "val", "test")
 
 
-def run_baselines_for_split(
-    split_ds: SplitDataset,
-    train_up_rate: float,
-    output_root: Path,
-    seed: int = 42,
-    raw_metadata_path: Path | None = None,
-) -> dict[str, Any]:
-    """Evaluate all baselines on a single SplitDataset and save CSVs + summary.json."""
-    out_dir = output_root / f"baselines_{split_ds.split}"
-    out_dir.mkdir(parents=True, exist_ok=True)
+def run_baselines_for_split(split_ds: SplitDataset, train_up_rate: float, seed: int = 42) -> None:
+    """Evaluate all four baselines on a single SplitDataset and save CSVs + summary.json."""
+    clear_baseline_outputs(split_ds.split)
+    out_dir = ensure_dir(baseline_dir(split_ds.split))
 
     n = len(split_ds)
-    rng = np.random.default_rng(seed)
-    random_preds = rng.integers(0, 2, size=n, dtype=np.int64)
+    random_preds = np.random.default_rng(seed).integers(0, 2, size=n, dtype=np.int64)
 
     baselines: dict[str, tuple[str, np.ndarray, np.ndarray]] = {
-        "always_up": (
-            "Always Up (p=1.0)",
-            np.ones(n, dtype=np.float64),
-            np.ones(n, dtype=np.int64),
-        ),
+        "always_up": ("Always Up (p=1.0)", np.ones(n, dtype=np.float64), np.ones(n, dtype=np.int64)),
         "train_base_rate": (
             f"Train Base Rate (p={train_up_rate:.3f})",
             np.full(n, train_up_rate, dtype=np.float64),
@@ -67,97 +51,64 @@ def run_baselines_for_split(
             split_ds.prev_directions.astype(np.float64),
             split_ds.prev_directions.astype(np.int64),
         ),
-        "random_guess": (
-            f"Random Guess (seed={seed})",
-            np.full(n, 0.5, dtype=np.float64),
-            random_preds,
-        ),
+        "random_guess": (f"Random Guess (seed={seed})", np.full(n, 0.5, dtype=np.float64), random_preds),
     }
 
     summary_rows: dict[str, dict[str, Any]] = {}
     yearly_rows: dict[str, dict[str, Any]] = {}
-
     for key, (label, probs, preds) in baselines.items():
-        save_predictions_csv(
-            path=out_dir / f"{key}_predictions.csv",
-            dates=split_ds.dates,
-            years=split_ds.years,
-            y_true=split_ds.y,
-            y_prob=probs,
-            y_pred=preds,
-        )
-        metrics = compute_classification_metrics(split_ds.y, probs, y_pred=preds)
-        metrics["strategy"] = key
-        metrics["label"] = label
-        summary_rows[key] = metrics
+        save_predictions_csv(out_dir / f"{key}_predictions.csv", split_ds.dates, split_ds.years, split_ds.y, probs, preds)
+        overall = compute_classification_metrics(split_ds.y, probs, y_pred=preds)
+        summary_rows[key] = overall
         yearly_rows[key] = compute_yearly_metrics(split_ds.years, split_ds.y, probs, y_pred=preds)
         print(
-            f"[{split_ds.split:5s}] {label:26s} | Acc={metrics['accuracy']:.4f} | "
-            f"BalAcc={metrics['balanced_accuracy']:.4f} | Brier={metrics['brier_score']:.4f} | "
-            f"PredUp={metrics['pred_up_rate']:.2%}"
+            f"[{split_ds.split:5s}] {label:26s} | Acc={overall['accuracy']:.4f} | "
+            f"BalAcc={overall['balanced_accuracy']:.4f} | Brier={overall['brier_score']:.4f} | "
+            f"PredUp={overall['pred_up_rate']:.2%}"
         )
 
-    data_sha256 = None
-    if raw_metadata_path is not None and raw_metadata_path.is_file():
-        raw_meta = json.loads(raw_metadata_path.read_text(encoding="utf-8"))
-        data_sha256 = raw_meta.get("csv_sha256")
-
-    payload: dict[str, Any] = {
-        "run_id": f"baselines_{split_ds.split}",
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "data_sha256": data_sha256,
-        "split": split_ds.split,
-        "seed": seed,
-        "train_up_rate": float(train_up_rate),
-        "num_features": NUM_FEATURES,
-        "split_summary": split_ds.summary(),
-        "scaler": split_ds.scaler.to_dict(),
-        "metrics": summary_rows,
-        "by_year": yearly_rows,
-    }
-    save_json(out_dir / "summary.json", payload)
-    return payload
+    raw_meta = load_json(RAW_SPY_METADATA, required=False) or {}
+    save_json(
+        out_dir / "summary.json",
+        {
+            "run_id": f"baselines_{split_ds.split}",
+            "created_at_utc": datetime.now(timezone.utc).isoformat(),
+            "data_sha256": raw_meta.get("csv_sha256"),
+            "split": split_ds.split,
+            "seed": seed,
+            "train_up_rate": float(train_up_rate),
+            "num_features": NUM_FEATURES,
+            "split_summary": split_ds.summary(),
+            "scaler": split_ds.scaler.to_dict(),
+            "metrics": summary_rows,
+            "by_year": yearly_rows,
+        },
+    )
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run classification baselines across train/val/test splits.")
-    parser.add_argument("--config", type=Path, default=SRC_DIR / "configs/experiment.yaml")
-    parser.add_argument("--output-root", type=Path, default=None)
-    parser.add_argument("--splits", nargs="+", default=["train", "val", "test"], choices=["train", "val", "test"])
-    parser.add_argument("--seed", type=int, default=None)
-    parser.add_argument("--label-mode", type=str, default=None, choices=["open_to_close", "close_to_close"])
-    parser.add_argument("--warmup-mode", type=str, default=None, choices=["drop", "expanding"])
-    args = parser.parse_args()
-
-    cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    cfg = load_yaml()
     data_cfg = cfg["data"]
-    train_cfg = cfg["training"]
-
-    output_root = _resolve_path(args.output_root or train_cfg.get("output_root", "src/runs"))
-    seed = int(args.seed if args.seed is not None else train_cfg.get("seed", 42))
-    raw_meta_path = _resolve_path(data_cfg["raw_spy_metadata"]) if "raw_spy_metadata" in data_cfg else None
+    seed = int(cfg["training"].get("seed", 42))
 
     env = TradingEnvironment(
-        processed_dir=_resolve_path(data_cfg.get("processed_dir", "data/processed")),
         lookback=int(data_cfg.get("lookback", 84)),
-        label_mode=args.label_mode or str(data_cfg.get("label_mode", "open_to_close")),
+        label_mode=str(data_cfg.get("label_mode", "open_to_close")),
     )
-    all_splits, _ = prepare_all_splits(
-        env=env,
-        warmup_mode=args.warmup_mode or str(data_cfg.get("warmup_mode", "drop")),
-        clip_value=float(data_cfg.get("clip_value", 10.0)),
-    )
-    train_up_rate = float(all_splits["train"].y.mean())
+    warmup_mode = str(data_cfg.get("warmup_mode", "drop"))
+    clip_value = float(data_cfg.get("clip_value", 10.0))
 
-    for split_name in args.splits:
-        run_baselines_for_split(
-            split_ds=all_splits[split_name],
-            train_up_rate=train_up_rate,
-            output_root=output_root,
-            seed=seed,
-            raw_metadata_path=raw_meta_path,
+    train_ds = build_split_dataset(env, split="train", scaler=None, warmup_mode=warmup_mode, clip_value=clip_value)
+    train_up_rate = float(train_ds.y.mean())
+
+    for split_name in SPLITS:
+        split_ds = (
+            train_ds
+            if split_name == "train"
+            else build_split_dataset(env, split=split_name, scaler=train_ds.scaler, warmup_mode=warmup_mode, clip_value=clip_value)
         )
-    print(f"Saved baseline results under {output_root}")
+        run_baselines_for_split(split_ds, train_up_rate=train_up_rate, seed=seed)
+    print(f"Saved baseline results under {RUNS_DIR}")
 
 
 if __name__ == "__main__":

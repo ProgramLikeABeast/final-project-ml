@@ -92,9 +92,6 @@ class XGBoostClassifierModel:
         probs = self.model.predict_proba(np.asarray(X, dtype=np.float32))[:, 1]
         return np.asarray(probs, dtype=np.float64)
 
-    def predict(self, X: np.ndarray, threshold: float = 0.5) -> np.ndarray:
-        return (self.predict_proba(X) >= threshold).astype(np.int64)
-
     def save(self, run_dir: Path | str) -> Path:
         if not self.is_fitted:
             raise RuntimeError("Cannot save an unfitted XGBoostClassifierModel.")
